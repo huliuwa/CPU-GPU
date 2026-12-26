@@ -1,0 +1,41 @@
+﻿=== Hardware & Final Verified State (Sanitized) ===
+CPU        : Intel Core i5-13600KF (6P+8E, 14C/20T, SP=66, Microcode 0x12F)
+Cooler     : Valkyrie C360 (360mm AIO, BIOS Cooler Score 156 pts)
+Motherboard: ASUS ROG STRIX Z690-A GAMING WIFI D4 (BIOS 4301, 2025-04-29)
+RAM        : 2x16GB Acer BL.9BWWR.300 (Samsung B-Die, 2Rx8 Dual Rank)
+GPU        : MSI GeForce RTX 3080 10G (PCI Subsys 0x38971462, VBIOS 94.02.71.40.69)
+PSU        : Apexgaming GTR-750W Gold Full Modular ATX (ATX 2.x)
+OS         : Windows 11 Pro for Workstations (Build 26300), VBS=0, HAGS=On, GameMode=On
+Display    : 1080p 400Hz (Competitive FPS: Valorant, Delta Force, Apex Legends)
+
+=== Before vs After Summary ===
+[GPU RTX 3080 10G]
+- Power Limit   : 370W (100%) -> 370W (100%, hard-capped <=388W for 750W PSU safety)
+- VF Curve      : Stock (power-throttling ~1906MHz) -> Flat 900mV @ 1965MHz (~1950MHz locked)
+- VRAM Clock    : 19005 MT/s (+0) -> 20605 MT/s (+800MHz; avoided +1200MHz ECC cliff -46% FPS)
+- FurMark2 VK   : 145 avg / 140 min FPS -> 146 avg / 139 min FPS (best 1% Low across 3-way showdown)
+- Power Draw    : 368W -> 336W (60s) / 327W avg & 332W peak (10m dual stress)
+- Temps (C/H/M) : 64/80/72 C -> 59/76/74 C (60s) / 58/75/84 C (10m + 6GB VRAM stress)
+- Resizable BAR : OFF (BAR1 = 256 MiB) -> ON (BAR1 = 16384 MiB)
+- Auto-Apply    : Disabled ([Startup] empty) -> Scheduled Task OC_Lab_Afterburner_Apply (Ready)
+
+[CPU & RAM (BIOS)]
+- CPU Ratios    : 53x P / 41x E / 45x Ring / PL1=PL2=4095W / SA Override 1.382V
+- CB R23 Scores : Multi 24,144 (1-pass) / 24,267 (8-min soak) | Single 2,037
+- RAM Mode      : DDR4-4000 MT/s Gear 1 (UCLK=2000MHz), 15-16-16-28-44 2T, MC/DRAM ~1.510V
+- tRFC          : 700 -> 340
+- tREFI         : 15600 -> 65535 (passed 10m TM5 Absolut + 6m 358W GPU heat-soak; summer fallback: 32768)
+- Secondary     : tRRDS 8->4, tRRDL 11->4, tFAW 42->16, tWR 16, tRTP 12->8, tWTRL 12, tWTRS 4, tCWL 14
+
+[Windows Power Plan: Ultimate Performance]
+- CPMINCORES        : 4% -> 100%
+- CPMINCORES1       : 0% -> 100%
+- PERFEPP           : 5 -> 0
+- SCHEDPOLICY       : 5 (Auto) -> 2 (Prefer Performant P-Cores)
+- SHORTTHREADPOLICY : 5 (Auto) -> 2 (Prefer Performant P-Cores)
+- ProcessGovernor   : Tested then removed per user preference (zero extra resident service)
+
+[Stability Gates]
+- 32.9m 4-stage suite : PASS (CB23 8m + Prime95 Blend 8m + TM5 1usmus 6m + Dual Stress 10m)
+- 10m post-BIOS soak  : PASS (TM5 Absolut + 6m 358W GPU co-load)
+- Hardware Errors     : TM5=0, Prime95=0, Artifacts=False, WHEA(17/18/19)=0, TDR(4101)=0

@@ -1,0 +1,491 @@
+﻿Application start      : 12/26/26 at 14:04:23
+Executable             : 64 Bit
+Version / Build        : 23.200 / RBBenchmark330542
+Debugger               : not available
+Memory model           : release
+Startup path           : file:///D:/搞机工具/CinebenchR23
+Application path       : file:///D:/搞机工具/CinebenchR23/Cinebench.exe
+Application executable : file:///D:/搞机工具/CinebenchR23/Cinebench.exe
+Resource path          : file:///D:/搞机工具/CinebenchR23/resource
+Module path(s)         : file:///D:/搞机工具/CinebenchR23/corelibs; file:///D:/搞机工具/CinebenchR23/plugins; file:///C:/Users/Administrator/AppData/Roaming/Maxon/CinebenchR23_F5931588/plugins
+Temporary path         : file:///C:/Users/ADMINI~1/AppData/Local/Temp
+Prefs path             : file:///C:/Users/Administrator/AppData/Roaming/Maxon/CinebenchR23_F5931588
+Global Prefs path      : file:///C:/Users/Administrator/AppData/Roaming/Maxon
+OS version             : Windows 10, 64 Bit, Unknown Edition (161) (build 26300)
+OS languages           : {zh-CN,en-US}
+App languages          : {en-US}
+Startup language       : en-US
+Processor              : 14(20)x 13th Gen Intel Core i5-13600KF
+Computer name          : huliuwa
+Unique OS identifier   : KbYN4CPB2-ltjiH9iHSylhpc2Z1QLdO8kVUza4ReFIQ= [tpm]
+Thread Count           : 20
+CPU Speed (MHz)        : 3500.000
+Application Type       : Modular
+Command line arguments : "g_acceptDisclaimer=true" "g_CinebenchCpu1Test=true" "g_CinebenchMinimumTestDuration=1" 
+
+Module path file:///D:/搞机工具/CinebenchR23/plugins couldn't be found
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/asset.module.xdl64 with module(s) net.maxon.asset
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/c4d_viewport_nodegraph.module.xdl64 with module(s) net.maxon.c4d_viewport_nodegraph
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/c4dplugin.xdl64 with module(s) net.maxon.rlmlicensing net.maxon.c4d.c4dplugin
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/command.module.xdl64 with module(s) net.maxon.command
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/corenodes.module.xdl64 with module(s) net.maxon.corenodes
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/crashhandler.module.xdl64 with module(s) net.maxon.crashhandler
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/crypt.module.xdl64 with module(s) net.maxon.crypt
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport.module.xdl64 with module(s) net.maxon.drawport
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport_functioncache.module.xdl64 with module(s) net.maxon.drawport_functioncache
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport_general.module.xdl64 with module(s) net.maxon.drawport_general
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport_opengl.module.xdl64 with module(s) net.maxon.drawport_opengl
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport_selector.module.xdl64 with module(s) net.maxon.drawport_selector
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/embree.module.xdl64 with module(s) net.maxon.embree
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/geom.module.xdl64 with module(s) net.maxon.geom
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/geometry_abstraction.module.xdl64 with module(s) net.maxon.geometry_abstraction
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/gui.module.xdl64 with module(s) net.maxon.gui
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/image.module.xdl64 with module(s) net.maxon.image
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/image_winmf.module.xdl64 with module(s) net.maxon.image_winmf
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/licensing.module.xdl64 with module(s) net.maxon.licensing
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/math.module.xdl64 with module(s) net.maxon.math
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mesh.module.xdl64 with module(s) net.maxon.mesh
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/misc.module.xdl64 with module(s) net.maxon.misc
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_base_presenter.module.xdl64 with module(s) net.maxon.mvp_base_presenter
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_base_view.module.xdl64 with module(s) net.maxon.mvp_base_view
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_desktop2d_nodegraph_widgets.module.xdl64 with module(s) net.maxon.mvp_desktop2d_nodegraph_widgets
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_desktop2d_widgets.module.xdl64 with module(s) net.maxon.mvp_desktop2d_widgets
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_nodegraph_presenters.module.xdl64 with module(s) net.maxon.mvp_nodegraph_presenters
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_nodes_presenters.module.xdl64 with module(s) net.maxon.mvp_nodes_presenters
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/network.module.xdl64 with module(s) net.maxon.network
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/neutron.module.xdl64 with module(s) net.maxon.neutron
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nodes.module.xdl64 with module(s) net.maxon.nodes
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nodes_corenodes.module.xdl64 with module(s) net.maxon.nodes_corenodes
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/opensubdiv.module.xdl64 with module(s) net.maxon.opensubdiv
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/render.module.xdl64 with module(s) net.maxon.render
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/retargetbase.module.xdl64 with module(s) net.maxon.retargetbase
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/shaderbase.module.xdl64 with module(s) net.maxon.shaderbase
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/shadernodes.module.xdl64 with module(s) net.maxon.shadernodes
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/svg.module.xdl64 with module(s) net.maxon.svg
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/tessellation.module.xdl64 with module(s) net.maxon.tessellation
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/advanced_render.xdl64 with module(s) net.maxon.c4d.advanced_render
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/c4d_viewport_render.xdl64 with module(s) net.maxon.c4d.c4d_viewport_render
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/ca.xdl64 with module(s) net.maxon.c4d.ca
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/ca2.xdl64 with module(s) net.maxon.c4d.ca2
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/cinebench.xdl64 with module(s) net.maxon.c4d.cinebench
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/clothilde.xdl64 with module(s) net.maxon.c4d.clothilde
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/colorchoosergui.xdl64 with module(s) net.maxon.c4d.colorchoosergui
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/compositing.xdl64 with module(s) net.maxon.c4d.compositing
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/exchanges.xdl64 with module(s) net.maxon.c4d.exchanges
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/expressiontag.xdl64 with module(s) net.maxon.c4d.expressiontag
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/hair.xdl64 with module(s) net.maxon.c4d.hair
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/interop.xdl64 with module(s) net.maxon.c4d.interop
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mkmodeler.xdl64 with module(s) net.maxon.c4d.mkmodeler
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mocca.xdl64 with module(s) net.maxon.c4d.mocca
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/model.xdl64 with module(s) net.maxon.c4d.model
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mograph.xdl64 with module(s) net.maxon.c4d.mograph
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nbo.xdl64 with module(s) net.maxon.c4d.nbo
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nbp.xdl64 with module(s) net.maxon.c4d.nbp
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/newman.xdl64 with module(s) net.maxon.c4d.newman
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nodeeditor.xdl64 with module(s) net.maxon.c4d.nodeeditor
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/objects.xdl64 with module(s) net.maxon.c4d.objects
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/shader.xdl64 with module(s) net.maxon.c4d.shader
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/sky.xdl64 with module(s) net.maxon.c4d.sky
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/sla.xdl64 with module(s) net.maxon.c4d.sla
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/xpressocore.xdl64 with module(s) net.maxon.c4d.xpressocore
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/xtensions.xdl64 with module(s) net.maxon.c4d.xtensions
+CINEBENCH started
+Drawport API initialized
+    Framework        : OpenGL
+    Vendor           : NVIDIA Corporation (NVIDIA)
+    Renderer         : NVIDIA GeForce RTX 3080/PCIe/SSE2
+    Framework version: 4.6.0 NVIDIA 596.60
+    Driver version   : 596.60
+CINEBENCH AUTORUN
+Please wait until all tests are done!
+
+Running Single CPU Render Test...
+Minimum test duration: 1000.0 ms seconds.
+Rendering...
+Finalizing for 45.9 ms
+Finalizing for 1058.3 ms
+Finalizing for 2058.4 ms
+Finalizing for 3065.4 ms
+Finalizing for 4090.9 ms
+Finalizing for 5094.3 ms
+Finalizing for 6108.1 ms
+Finalizing for 7120.7 ms
+Finalizing for 8125.6 ms
+Finalizing for 9153.2 ms
+Finalizing for 10185.7 ms
+Finalizing for 11203.0 ms
+Finalizing for 12228.1 ms
+Finalizing for 13230.8 ms
+Finalizing for 14265.8 ms
+Finalizing for 15293.2 ms
+Finalizing for 16293.7 ms
+Finalizing for 17300.9 ms
+Finalizing for 18323.2 ms
+Finalizing for 19325.4 ms
+Finalizing for 20355.4 ms
+Finalizing for 21358.0 ms
+Finalizing for 22383.0 ms
+Finalizing for 23385.4 ms
+Finalizing for 24388.1 ms
+Finalizing for 25394.2 ms
+Finalizing for 26418.0 ms
+Finalizing for 27457.9 ms
+Finalizing for 28480.5 ms
+Finalizing for 29515.4 ms
+Finalizing for 30518.6 ms
+Finalizing for 31518.0 ms
+Finalizing for 32540.3 ms
+Finalizing for 33540.4 ms
+Finalizing for 34542.9 ms
+Finalizing for 35575.3 ms
+Finalizing for 36578.0 ms
+Finalizing for 37606.0 ms
+Finalizing for 38615.3 ms
+Finalizing for 39638.0 ms
+Finalizing for 40666.2 ms
+Finalizing for 41667.9 ms
+Finalizing for 42676.1 ms
+Finalizing for 43705.7 ms
+Finalizing for 44738.4 ms
+Finalizing for 45763.3 ms
+Finalizing for 46763.6 ms
+Finalizing for 47763.5 ms
+Finalizing for 48793.6 ms
+Finalizing for 49833.7 ms
+Finalizing for 50841.4 ms
+Finalizing for 51853.6 ms
+Finalizing for 52853.4 ms
+Finalizing for 53858.5 ms
+Finalizing for 54886.0 ms
+Finalizing for 55900.9 ms
+Finalizing for 56906.0 ms
+Finalizing for 57906.0 ms
+Finalizing for 58911.0 ms
+Finalizing for 59918.4 ms
+Finalizing for 60918.8 ms
+Finalizing for 61954.1 ms
+Finalizing for 62978.3 ms
+Finalizing for 63993.3 ms
+Finalizing for 65022.2 ms
+Finalizing for 66043.4 ms
+Finalizing for 67043.6 ms
+Finalizing for 68080.9 ms
+Finalizing for 69106.0 ms
+Finalizing for 70118.3 ms
+Finalizing for 71118.3 ms
+Finalizing for 72138.2 ms
+Finalizing for 73150.8 ms
+Finalizing for 74168.3 ms
+Finalizing for 75200.7 ms
+Finalizing for 76203.2 ms
+Finalizing for 77228.3 ms
+Finalizing for 78228.2 ms
+Finalizing for 79228.2 ms
+Finalizing for 80230.7 ms
+Finalizing for 81263.5 ms
+Finalizing for 82283.7 ms
+Finalizing for 83283.9 ms
+Finalizing for 84284.0 ms
+Finalizing for 85293.9 ms
+Finalizing for 86301.1 ms
+Finalizing for 87329.7 ms
+Finalizing for 88354.0 ms
+Finalizing for 89358.0 ms
+Finalizing for 90384.1 ms
+Finalizing for 91383.9 ms
+Finalizing for 92383.9 ms
+Finalizing for 93383.8 ms
+Finalizing for 94383.8 ms
+Finalizing for 95390.6 ms
+Finalizing for 96416.5 ms
+Finalizing for 97416.9 ms
+Finalizing for 98421.7 ms
+Finalizing for 99434.3 ms
+Finalizing for 100434.2 ms
+Finalizing for 101449.1 ms
+Finalizing for 102481.7 ms
+Finalizing for 103483.0 ms
+Finalizing for 104511.7 ms
+Finalizing for 105544.2 ms
+Finalizing for 106544.6 ms
+Finalizing for 107574.2 ms
+Finalizing for 108574.0 ms
+Finalizing for 109576.7 ms
+Finalizing for 110604.1 ms
+Finalizing for 111609.5 ms
+Finalizing for 112616.8 ms
+Finalizing for 113634.1 ms
+Finalizing for 114642.9 ms
+Finalizing for 115666.5 ms
+Finalizing for 116669.1 ms
+Finalizing for 117707.4 ms
+Finalizing for 118731.6 ms
+Finalizing for 119731.6 ms
+Finalizing for 120734.8 ms
+Finalizing for 121744.5 ms
+Finalizing for 122745.9 ms
+Finalizing for 123788.1 ms
+Finalizing for 124790.5 ms
+Finalizing for 125801.2 ms
+Finalizing for 126810.0 ms
+Finalizing for 127840.1 ms
+Finalizing for 128863.4 ms
+Finalizing for 129885.1 ms
+Finalizing for 130884.8 ms
+Finalizing for 131896.2 ms
+Finalizing for 132917.4 ms
+Finalizing for 133930.3 ms
+Finalizing for 134950.2 ms
+Finalizing for 135979.9 ms
+Finalizing for 136984.7 ms
+Finalizing for 138009.9 ms
+Finalizing for 139012.3 ms
+Finalizing for 140013.1 ms
+Finalizing for 141044.7 ms
+Finalizing for 142045.0 ms
+Finalizing for 143044.8 ms
+Finalizing for 144044.8 ms
+Finalizing for 145050.4 ms
+Finalizing for 146064.7 ms
+Finalizing for 147072.2 ms
+Finalizing for 148077.2 ms
+Finalizing for 149082.3 ms
+Finalizing for 150104.7 ms
+Finalizing for 151131.1 ms
+Finalizing for 152134.8 ms
+Finalizing for 153134.7 ms
+Finalizing for 154156.6 ms
+Finalizing for 155184.6 ms
+Finalizing for 156189.5 ms
+Finalizing for 157203.4 ms
+Finalizing for 158230.3 ms
+Finalizing for 159242.4 ms
+Finalizing for 160259.7 ms
+Finalizing for 161259.9 ms
+Finalizing for 162287.1 ms
+Finalizing for 163292.4 ms
+Finalizing for 164295.0 ms
+Finalizing for 165335.0 ms
+Finalizing for 166354.9 ms
+Finalizing for 167363.4 ms
+Finalizing for 168397.7 ms
+Finalizing for 169419.9 ms
+Finalizing for 170421.0 ms
+Finalizing for 171459.5 ms
+Finalizing for 172482.4 ms
+Finalizing for 173488.3 ms
+Finalizing for 174510.3 ms
+Finalizing for 175510.9 ms
+Finalizing for 176520.8 ms
+Finalizing for 177540.8 ms
+Finalizing for 178541.0 ms
+Finalizing for 179540.9 ms
+Finalizing for 180543.9 ms
+Finalizing for 181571.9 ms
+Finalizing for 182603.8 ms
+Finalizing for 183606.3 ms
+Finalizing for 184606.5 ms
+Finalizing for 185636.6 ms
+Finalizing for 186666.6 ms
+Finalizing for 187666.5 ms
+Finalizing for 188669.0 ms
+Finalizing for 189696.5 ms
+Finalizing for 190696.5 ms
+Finalizing for 191696.5 ms
+Finalizing for 192696.5 ms
+Finalizing for 193716.5 ms
+Finalizing for 194716.5 ms
+Finalizing for 195728.9 ms
+Finalizing for 196728.9 ms
+Finalizing for 197731.4 ms
+Finalizing for 198761.4 ms
+Finalizing for 199794.3 ms
+Finalizing for 200823.9 ms
+Finalizing for 201856.3 ms
+Finalizing for 202886.4 ms
+Finalizing for 203895.0 ms
+Finalizing for 204928.9 ms
+Finalizing for 205948.8 ms
+Finalizing for 206981.7 ms
+Finalizing for 208011.3 ms
+Finalizing for 209011.2 ms
+Finalizing for 210046.2 ms
+Finalizing for 211071.3 ms
+Finalizing for 212071.9 ms
+Finalizing for 213074.4 ms
+Finalizing for 214074.2 ms
+Finalizing for 215079.2 ms
+Finalizing for 216084.4 ms
+Finalizing for 217106.8 ms
+Finalizing for 218112.9 ms
+Finalizing for 219137.0 ms
+Finalizing for 220137.0 ms
+Finalizing for 221174.8 ms
+Finalizing for 222199.5 ms
+Finalizing for 223199.4 ms
+Finalizing for 224201.9 ms
+Finalizing for 225229.5 ms
+Finalizing for 226230.2 ms
+Finalizing for 227240.5 ms
+Finalizing for 228246.9 ms
+Finalizing for 229254.3 ms
+Finalizing for 230263.7 ms
+Finalizing for 231294.3 ms
+Finalizing for 232296.8 ms
+Finalizing for 233306.9 ms
+Finalizing for 234306.7 ms
+Finalizing for 235334.9 ms
+Finalizing for 236354.5 ms
+Finalizing for 237356.8 ms
+Finalizing for 238357.1 ms
+Finalizing for 239357.1 ms
+Finalizing for 240365.0 ms
+Finalizing for 241388.0 ms
+Finalizing for 242400.0 ms
+Finalizing for 243427.4 ms
+Finalizing for 244447.5 ms
+Finalizing for 245450.0 ms
+Finalizing for 246489.6 ms
+Finalizing for 247510.0 ms
+Finalizing for 248512.6 ms
+Finalizing for 249520.3 ms
+Finalizing for 250542.4 ms
+Finalizing for 251543.7 ms
+Finalizing for 252572.5 ms
+Finalizing for 253575.3 ms
+Finalizing for 254583.6 ms
+Finalizing for 255603.2 ms
+Finalizing for 256603.6 ms
+Finalizing for 257604.0 ms
+Finalizing for 258603.8 ms
+Finalizing for 259623.8 ms
+Finalizing for 260644.4 ms
+Finalizing for 261668.8 ms
+Finalizing for 262679.4 ms
+Finalizing for 263699.1 ms
+Finalizing for 264698.7 ms
+Finalizing for 265741.6 ms
+Finalizing for 266763.6 ms
+Finalizing for 267763.8 ms
+Finalizing for 268784.3 ms
+Finalizing for 269808.7 ms
+Finalizing for 270841.1 ms
+Finalizing for 271844.0 ms
+Finalizing for 272871.7 ms
+Finalizing for 273879.0 ms
+Finalizing for 274886.2 ms
+Finalizing for 275886.2 ms
+Finalizing for 276896.0 ms
+Finalizing for 277918.4 ms
+Finalizing for 278954.2 ms
+Finalizing for 279958.9 ms
+Finalizing for 280981.2 ms
+Finalizing for 282008.8 ms
+Finalizing for 283021.5 ms
+Finalizing for 284041.4 ms
+Finalizing for 285050.2 ms
+Finalizing for 286079.9 ms
+Finalizing for 287104.0 ms
+Finalizing for 288123.7 ms
+Finalizing for 289133.9 ms
+Finalizing for 290136.2 ms
+Finalizing for 291166.3 ms
+Finalizing for 292166.3 ms
+Finalizing for 293168.8 ms
+Finalizing for 294196.4 ms
+Finalizing for 295201.7 ms
+Finalizing for 296229.4 ms
+Finalizing for 297231.8 ms
+Finalizing for 298259.2 ms
+Finalizing for 299259.2 ms
+Finalizing for 300261.7 ms
+Finalizing for 301261.5 ms
+Finalizing for 302296.5 ms
+Finalizing for 303321.7 ms
+Finalizing for 304324.1 ms
+Finalizing for 305355.4 ms
+Finalizing for 306356.5 ms
+Finalizing for 307357.2 ms
+Finalizing for 308396.6 ms
+Finalizing for 309418.9 ms
+Finalizing for 310433.9 ms
+Finalizing for 311440.8 ms
+Finalizing for 312463.9 ms
+Finalizing for 313471.9 ms
+Finalizing for 314478.9 ms
+Finalizing for 315478.9 ms
+Finalizing for 316491.5 ms
+Finalizing for 317508.9 ms
+Finalizing for 318518.9 ms
+Finalizing for 319554.2 ms
+Finalizing for 320574.1 ms
+Finalizing for 321582.4 ms
+Finalizing for 322599.4 ms
+Finalizing for 323619.2 ms
+Finalizing for 324643.7 ms
+Finalizing for 325666.9 ms
+Finalizing for 326669.6 ms
+Finalizing for 327705.4 ms
+Finalizing for 328714.6 ms
+Finalizing for 329718.2 ms
+Finalizing for 330754.7 ms
+Finalizing for 331779.4 ms
+Finalizing for 332780.1 ms
+Finalizing for 333787.5 ms
+Finalizing for 334807.4 ms
+Finalizing for 335807.3 ms
+Finalizing for 336807.3 ms
+Finalizing for 337807.4 ms
+Finalizing for 338827.3 ms
+Finalizing for 339854.9 ms
+Finalizing for 340855.1 ms
+Finalizing for 341862.9 ms
+Finalizing for 342884.8 ms
+Finalizing for 343891.5 ms
+Finalizing for 344927.7 ms
+Finalizing for 345947.1 ms
+Finalizing for 346947.7 ms
+Finalizing for 347982.3 ms
+Finalizing for 348982.2 ms
+Finalizing for 350020.7 ms
+Finalizing for 351042.4 ms
+Finalizing for 352042.7 ms
+Finalizing for 353044.9 ms
+Finalizing for 354074.8 ms
+Finalizing for 355077.5 ms
+Finalizing for 356107.3 ms
+Finalizing for 357137.6 ms
+Finalizing for 358140.1 ms
+Finalizing for 359167.7 ms
+Finalizing for 360200.2 ms
+Finalizing for 361207.7 ms
+Finalizing for 362227.7 ms
+Finalizing for 363230.2 ms
+Finalizing for 364265.1 ms
+Finalizing for 365292.7 ms
+Finalizing for 366293.8 ms
+Finalizing for 367328.1 ms
+Finalizing for 368330.2 ms
+Finalizing for 369365.0 ms
+Finalizing for 370385.1 ms
+Finalizing for 371385.1 ms
+Finalizing for 372387.4 ms
+Finalizing for 373387.6 ms
+Finalizing for 374415.1 ms
+Finalizing for 375422.6 ms
+Finalizing for 376450.0 ms
+Finalizing for 377451.1 ms
+Finalizing for 378455.8 ms
+Finalizing for 379482.5 ms
+Finalizing for 380486.2 ms
+Finalizing for 381510.3 ms
+Finalizing for 382510.3 ms
+Finalizing for 383515.2 ms
+Finalizing for 384540.1 ms
+Finalizing for 385542.7 ms
+Finalizing for 386558.0 ms
+Finalizing for 387575.5 ms
+Finalizing for 388575.4 ms
+Values: {2037.202} -> Avg/Deviation: 2037.202/0.000
+CB 2037.20 (0.00)
+ 

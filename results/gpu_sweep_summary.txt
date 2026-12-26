@@ -1,0 +1,10 @@
+﻿[RESULT] cand2_900mv_1995 | exit=0 | TDR=0 | SCORE=6509 | FPS=136 / 144 / 148 | Clk=1980MHz | Mem=19005MT/s | Pwr=331W | Tcore=56C Thot=73C Tvram=68C | Fan=47%
+[RESULT] cand3_925mv_2025 | exit=0 | TDR=0 | SCORE=6627 | FPS=128 / 146 / 152 | Clk=1996MHz | Mem=19005MT/s | Pwr=344W | Tcore=58C Thot=76C Tvram=72C | Fan=46%
+[RESULT] cand4_925mv_2055_pl105 | exit=0 | TDR=0 | SCORE=6626 | FPS=134 / 147 / 151 | Clk=2026MHz | Mem=19005MT/s | Pwr=351W | Tcore=60C Thot=78C Tvram=72C | Fan=49%
+[RESULT] mem1_925mv_2010_m400 | exit=0 | TDR=0 | SCORE=6571 | FPS=133 / 146 / 149 | Clk=1980MHz | Mem=19805MT/s | Pwr=348W | Tcore=59C Thot=76C Tvram=72C | Fan=47%
+[RESULT] mem2_925mv_2010_m700 | exit=0 | TDR=0 | SCORE=6624 | FPS=131 / 147 / 151 | Clk=1980MHz | Mem=20405MT/s | Pwr=352W | Tcore=60C Thot=78C Tvram=74C | Fan=45%
+[RESULT] mem3_925mv_2010_m1000 | exit=0 | TDR=0 | SCORE=6646 | FPS=140 / 148 / 152 | Clk=1985MHz | Mem=21005MT/s | Pwr=360W | Tcore=62C Thot=80C Tvram=76C | Fan=42%
+[RESULT] mem4_925mv_2010_m1200 | exit=0 | TDR=0 | SCORE=3613 | FPS=76 / 82 / 109 | Clk=1996MHz | Mem=21405MT/s | Pwr=252W | Tcore=54C Thot=70C Tvram=70C | Fan=25%
+[RESULT] final_a_900mv_1965_m800 | exit=0 | TDR=0 | SCORE=8758 | FPS=139 / 146 / 149 | Clk=1950MHz | Mem=20605MT/s | Pwr=336W | Tcore=59C Thot=76C Tvram=74C | Fan=46%
+[RESULT] final_b_925mv_2010_m800 | exit=0 | TDR=0 | SCORE=7815 | FPS=24 / 131 / 151 | Clk=1985MHz | Mem=20605MT/s | Pwr=313W | Tcore=61C Thot=80C Tvram=74C | Fan=42%
+[RESULT] final_c_925mv_2010_m800_pl105 | exit=0 | TDR=0 | SCORE=8916 | FPS=132 / 148 / 152 | Clk=1996MHz | Mem=20605MT/s | Pwr=367W | Tcore=63C Thot=82C Tvram=76C | Fan=46%

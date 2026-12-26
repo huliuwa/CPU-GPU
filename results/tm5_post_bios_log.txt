@@ -1,0 +1,4 @@
+﻿
+-------- TestMem5 0.13.1 2026-12-26 15:31 --------
+0:00:00  Configuration: Absolut @ anta777
+0:00:00  Testing 1152 MB x 20 (70%) out of 32578 MB

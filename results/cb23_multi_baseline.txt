@@ -1,0 +1,139 @@
+﻿Application start      : 12/26/26 at 14:03:28
+Executable             : 64 Bit
+Version / Build        : 23.200 / RBBenchmark330542
+Debugger               : not available
+Memory model           : release
+Startup path           : file:///D:/搞机工具/CinebenchR23
+Application path       : file:///D:/搞机工具/CinebenchR23/Cinebench.exe
+Application executable : file:///D:/搞机工具/CinebenchR23/Cinebench.exe
+Resource path          : file:///D:/搞机工具/CinebenchR23/resource
+Module path(s)         : file:///D:/搞机工具/CinebenchR23/corelibs; file:///D:/搞机工具/CinebenchR23/plugins; file:///C:/Users/Administrator/AppData/Roaming/Maxon/CinebenchR23_F5931588/plugins
+Temporary path         : file:///C:/Users/ADMINI~1/AppData/Local/Temp
+Prefs path             : file:///C:/Users/Administrator/AppData/Roaming/Maxon/CinebenchR23_F5931588
+Global Prefs path      : file:///C:/Users/Administrator/AppData/Roaming/Maxon
+OS version             : Windows 10, 64 Bit, Unknown Edition (161) (build 26300)
+OS languages           : {zh-CN,en-US}
+App languages          : {en-US}
+Startup language       : en-US
+Processor              : 14(20)x 13th Gen Intel Core i5-13600KF
+Computer name          : huliuwa
+Unique OS identifier   : KbYN4CPB2-ltjiH9iHSylhpc2Z1QLdO8kVUza4ReFIQ= [tpm]
+Thread Count           : 20
+CPU Speed (MHz)        : 3500.000
+Application Type       : Modular
+Command line arguments : "g_acceptDisclaimer=true" "g_CinebenchCpuXTest=true" "g_CinebenchMinimumTestDuration=1" 
+
+Module path file:///D:/搞机工具/CinebenchR23/plugins couldn't be found
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/asset.module.xdl64 with module(s) net.maxon.asset
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/c4d_viewport_nodegraph.module.xdl64 with module(s) net.maxon.c4d_viewport_nodegraph
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/c4dplugin.xdl64 with module(s) net.maxon.rlmlicensing net.maxon.c4d.c4dplugin
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/command.module.xdl64 with module(s) net.maxon.command
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/corenodes.module.xdl64 with module(s) net.maxon.corenodes
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/crashhandler.module.xdl64 with module(s) net.maxon.crashhandler
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/crypt.module.xdl64 with module(s) net.maxon.crypt
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport.module.xdl64 with module(s) net.maxon.drawport
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport_functioncache.module.xdl64 with module(s) net.maxon.drawport_functioncache
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport_general.module.xdl64 with module(s) net.maxon.drawport_general
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport_opengl.module.xdl64 with module(s) net.maxon.drawport_opengl
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/drawport_selector.module.xdl64 with module(s) net.maxon.drawport_selector
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/embree.module.xdl64 with module(s) net.maxon.embree
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/geom.module.xdl64 with module(s) net.maxon.geom
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/geometry_abstraction.module.xdl64 with module(s) net.maxon.geometry_abstraction
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/gui.module.xdl64 with module(s) net.maxon.gui
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/image.module.xdl64 with module(s) net.maxon.image
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/image_winmf.module.xdl64 with module(s) net.maxon.image_winmf
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/licensing.module.xdl64 with module(s) net.maxon.licensing
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/math.module.xdl64 with module(s) net.maxon.math
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mesh.module.xdl64 with module(s) net.maxon.mesh
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/misc.module.xdl64 with module(s) net.maxon.misc
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_base_presenter.module.xdl64 with module(s) net.maxon.mvp_base_presenter
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_base_view.module.xdl64 with module(s) net.maxon.mvp_base_view
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_desktop2d_nodegraph_widgets.module.xdl64 with module(s) net.maxon.mvp_desktop2d_nodegraph_widgets
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_desktop2d_widgets.module.xdl64 with module(s) net.maxon.mvp_desktop2d_widgets
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_nodegraph_presenters.module.xdl64 with module(s) net.maxon.mvp_nodegraph_presenters
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mvp_nodes_presenters.module.xdl64 with module(s) net.maxon.mvp_nodes_presenters
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/network.module.xdl64 with module(s) net.maxon.network
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/neutron.module.xdl64 with module(s) net.maxon.neutron
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nodes.module.xdl64 with module(s) net.maxon.nodes
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nodes_corenodes.module.xdl64 with module(s) net.maxon.nodes_corenodes
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/opensubdiv.module.xdl64 with module(s) net.maxon.opensubdiv
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/render.module.xdl64 with module(s) net.maxon.render
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/retargetbase.module.xdl64 with module(s) net.maxon.retargetbase
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/shaderbase.module.xdl64 with module(s) net.maxon.shaderbase
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/shadernodes.module.xdl64 with module(s) net.maxon.shadernodes
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/svg.module.xdl64 with module(s) net.maxon.svg
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/tessellation.module.xdl64 with module(s) net.maxon.tessellation
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/advanced_render.xdl64 with module(s) net.maxon.c4d.advanced_render
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/c4d_viewport_render.xdl64 with module(s) net.maxon.c4d.c4d_viewport_render
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/ca.xdl64 with module(s) net.maxon.c4d.ca
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/ca2.xdl64 with module(s) net.maxon.c4d.ca2
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/cinebench.xdl64 with module(s) net.maxon.c4d.cinebench
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/clothilde.xdl64 with module(s) net.maxon.c4d.clothilde
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/colorchoosergui.xdl64 with module(s) net.maxon.c4d.colorchoosergui
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/compositing.xdl64 with module(s) net.maxon.c4d.compositing
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/exchanges.xdl64 with module(s) net.maxon.c4d.exchanges
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/expressiontag.xdl64 with module(s) net.maxon.c4d.expressiontag
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/hair.xdl64 with module(s) net.maxon.c4d.hair
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/interop.xdl64 with module(s) net.maxon.c4d.interop
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mkmodeler.xdl64 with module(s) net.maxon.c4d.mkmodeler
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mocca.xdl64 with module(s) net.maxon.c4d.mocca
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/model.xdl64 with module(s) net.maxon.c4d.model
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/mograph.xdl64 with module(s) net.maxon.c4d.mograph
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nbo.xdl64 with module(s) net.maxon.c4d.nbo
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nbp.xdl64 with module(s) net.maxon.c4d.nbp
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/newman.xdl64 with module(s) net.maxon.c4d.newman
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/nodeeditor.xdl64 with module(s) net.maxon.c4d.nodeeditor
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/objects.xdl64 with module(s) net.maxon.c4d.objects
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/shader.xdl64 with module(s) net.maxon.c4d.shader
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/sky.xdl64 with module(s) net.maxon.c4d.sky
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/sla.xdl64 with module(s) net.maxon.c4d.sla
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/xpressocore.xdl64 with module(s) net.maxon.c4d.xpressocore
+Loading file:///D:/搞机工具/CinebenchR23/corelibs/xtensions.xdl64 with module(s) net.maxon.c4d.xtensions
+CINEBENCH started
+Drawport API initialized
+    Framework        : OpenGL
+    Vendor           : NVIDIA Corporation (NVIDIA)
+    Renderer         : NVIDIA GeForce RTX 3080/PCIe/SSE2
+    Framework version: 4.6.0 NVIDIA 596.60
+    Driver version   : 596.60
+CINEBENCH AUTORUN
+Please wait until all tests are done!
+
+Running Multiple CPU Render Test...
+Minimum test duration: 1000.0 ms seconds.
+Rendering...
+Finalizing for 52.7 ms
+Finalizing for 1090.3 ms
+Finalizing for 2115.3 ms
+Finalizing for 3122.6 ms
+Finalizing for 4130.6 ms
+Finalizing for 5157.8 ms
+Finalizing for 6165.2 ms
+Finalizing for 7192.8 ms
+Finalizing for 8192.8 ms
+Finalizing for 9204.2 ms
+Finalizing for 10220.3 ms
+Finalizing for 11233.6 ms
+Finalizing for 12252.5 ms
+Finalizing for 13252.7 ms
+Finalizing for 14260.1 ms
+Finalizing for 15270.0 ms
+Finalizing for 16271.2 ms
+Finalizing for 17298.2 ms
+Finalizing for 18315.2 ms
+Finalizing for 19315.1 ms
+Finalizing for 20333.7 ms
+Finalizing for 21362.7 ms
+Finalizing for 22365.6 ms
+Finalizing for 23396.4 ms
+Finalizing for 24425.1 ms
+Finalizing for 25427.5 ms
+Finalizing for 26427.5 ms
+Finalizing for 27432.0 ms
+Finalizing for 28455.3 ms
+Finalizing for 29455.1 ms
+Finalizing for 30455.0 ms
+Finalizing for 31472.1 ms
+Values: {24144.138} -> Avg/Deviation: 24144.138/0.000
+CB 24144.14 (0.00)
+ 

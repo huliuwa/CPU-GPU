@@ -1,0 +1,14 @@
+﻿[ Demo Quick Stats ]
+- demo                 : FurMark (VK) (built-in: YES)
+- renderer             : NVIDIA GeForce RTX 3080
+- 3D API               : Vulkan 1.4.351
+- resolution           : 1920x1061
+- SCORE                : 8758
+- duration             : 60001 ms
+- FPS (min/avg/max)    : 139 / 146 / 149
+- GPU 0: NVIDIA GeForce RTX 3080 [10DE-2216]
+  .max temperature: 59�C
+  .max usage: 100%
+  .max core clock: 1950 MHz
+  .min core clock: 1906 MHz
+

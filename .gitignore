@@ -1,0 +1,17 @@
+﻿# Local machine backups (may contain usernames, serial numbers, registry/power exports)
+backup_*/
+*.pow
+*.reg
+*.nip
+*.pid
+tmp_*.ps1
+cpuz_*.txt
+nvidia_smi_baseline.txt
+*.log
+*.flag
+*.err
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

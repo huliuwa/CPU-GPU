@@ -1,0 +1,129 @@
+# 完整调优历程与踩坑记录（Chronological Log）
+
+本文按真实执行顺序记录了本次从零到验收的全部决策、实验数据、意外发现与解决方案，方便日后复盘或复用。
+
+---
+
+## Phase 0：需求对齐（Grill-Me）与全量备份
+
+通过逐项对齐确定了 7 个核心边界：
+1. **免进 BIOS 优先（后期自愿补做 BIOS）**：先由 Windows 端全自动接管超频与压测，并优先全量备份现有参数。
+2. **散热与电源约束**：确认散热器为 **瓦尔基里 C360**，电源为 **艾湃电竞 GTR-750W 金牌全模（ATX 2.x）**。由于 RTX 3080 Ampere 架构瞬时功耗尖峰可达标称 2×–2.5×，放弃盲目拉满 `430W`，硬封顶功耗墙在 `370W–388W`，主攻 **0.875–0.925V 降压平曲线 + 显存超频**。
+3. **目标场景**：**1080p 400Hz 纯竞技 FPS（无畏契约 / 三角洲行动 / Apex 英雄）**，1% Low 稳帧优先。
+4. **反作弊安全**：严格规避 Riot Vanguard / ACE / EAC 冲突，绝不残留 `WinRing0` / `RWEverything` / `ThrottleStop` 等常驻底层驱动。
+5. **压测深度**：均衡扎实档（30–45 分钟多阶段联合烤机 + 硬件事件日志审计）。
+6. **持久化与回滚**：本地保存全量快照到 `backup_20261226/`，生成一键回滚脚本 `scripts/rollback_defaults.ps1`。
+
+### 体检中的 4 个关键发现
+1. **CPU 与内存其实已在 BIOS 做好扎实超频**：微码 `0x12F`、`53x P / 41x E / 45x Ring`、`PL1=PL2=4095W`、SA Override `1.382V`；2×16GB 宏碁 `BL.9BWWR.300` 为 **双面（2Rx8）三星 B-Die**，已在 **DDR4-4000 Gear 1 `CL15-16-16-28-44 2T`** 运行，但 **`tRFC=700` 明显偏松**。
+2. **RTX 3080 处于默频**：Afterburner `[Startup]` 为空，`Profile1/2` 存有旧的高温低频曲线（900–1050mV 反低于 Defaults）。
+3. **Resizable BAR 未开启**：`nvidia-smi -q` 显示 `BAR1 Memory Usage Total = 256 MiB`。
+4. **隐藏电源计划杀手**：当前 `卓越性能` 电源方案中 **`CPMINCORES`（P 核停驻下限）仅为 `4%`**，`CPMINCORES1` 为 `0%`，异构调度策略仍为混合默认 `0x05`。
+
+---
+
+## Phase 1：工具准备与基线采集
+
+- 发现本机 `D:\图吧工具箱\...` 与 `D:\搞机工具\CinebenchR23` 已齐备（`HWiNFO64`、`CPU-Z 2.17`、`FurMark 2.10.2.0`、`Prime95`、`TM5`+`anta777`、`Cinebench R23`、`nvidiaProfileInspector`）。
+- 解决两个工程小坑：
+  - `winget` 管理员上下文拒绝用户级 `Cinebench R23` 安装 → 直接复用本地 `D:\搞机工具\CinebenchR23`。
+  - Intel 官方 CDN 对无头直连下载 `XTU 7.14.2.69` 返回 `403 Forbidden`（用户后续手动安装了支持 Win11 26H1/26H2 的 `XTUSetup_7.14.2.135`）。
+- **GPU 默频基线（FurMark 2 Vulkan 1080p，45s）**：
+  - `SCORE = 6537` | `FPS = 140 / 145 / 149`
+  - `Core = 1906–1920 MHz`（撞死 `368–369W / 370W` 功耗墙）| `VRAM = 19005 MT/s`
+  - `Tcore = 64°C` | `Thot = 80°C` | `Tvram = 72°C` | `Fan = 49%`
+
+---
+
+## Phase 2：RTX 3080 自动化曲线解析与扫频
+
+编写了 [scripts/ab_curve_tool.ps1](../scripts/ab_curve_tool.ps1)（直接解析并生成 MSI Afterburner 标准 `VFCurve` 3224 字节二进制结构：12 字节头 + 127 个 `float32×3` 电压/基础频率/偏移点 + 尾部温控表）与 [scripts/run_gpu_cand.ps1](../scripts/run_gpu_cand.ps1)（自动套用、运行 FurMark 2 + `--artifact-scanner`、监测 `Display 4101` TDR 并输出稳态 CSV 统计）。
+
+> **小坑修复**：在 Wrapper 中用 `Start-Process -Verb RunAs ... -Wait` 启动 `MSIAfterburner` 会因父进程等待子进程句柄而永久阻塞；改用 `[System.Diagnostics.Process]::Start()` 分离进程后秒返回。
+
+### 核心电压/频率扫频结果（45s，Mem `+0`）
+
+| 档位 | Score | FPS (min/avg/max) | 稳态核心 | 功耗 | Core/Hot/VRAM | 结论 |
+|---|---:|---:|---:|---:|---:|---|
+| 默频基线 | `6537` | `140 / 145 / 149` | `1906 MHz` | `368 W` | `64 / 80 / 72 °C` | 撞功耗墙 |
+| **`cand1: 900mV @ 1965`** | **`6595`** | `136 / 146 / 151` | **`1950 MHz`** | **`325 W`** | **`55 / 71 / 66 °C`** | **能效极佳（-43W, -9°C）** |
+| `cand2: 900mV @ 1995` | `6509` | `136 / 144 / 148` | `1980 MHz` | `331 W` | `56 / 73 / 68 °C` | 临界掉分，舍弃 |
+| `cand3: 925mV @ 2025` | `6627` | `128 / 146 / 152` | `1996 MHz` | `344 W` | `58 / 76 / 72 °C` | 最低帧跌至 128 |
+| `cand4: 925mV @ 2055 (PL105%)` | `6626` | `134 / 147 / 151` | `2026 MHz` | `351 W` | `60 / 78 / 72 °C` | 撞显存带宽瓶颈，与 2025 持平 |
+
+### GDDR6X 显存扫频（45s，`925mV @ 2010`，`PL=100%`）
+
+| 显存偏移 | 等效速率 | Score | FPS (min/avg/max) | 功耗 | Tcore/Thot/Tvram | 结论 |
+|---|---:|---:|---:|---:|---:|---|
+| `+400 MHz` | `19805 MT/s` | `6571` | `133 / 146 / 149` | `348 W` | `59 / 76 / 72 °C` | 稳定 |
+| `+700 MHz` | `20405 MT/s` | `6624` | `131 / 147 / 151` | `352 W` | `60 / 78 / 74 °C` | 稳定递增 |
+| **`+1000 MHz`** | `21005 MT/s` | **`6646`** | **`140 / 148 / 152`** | `360 W` | `62 / 80 / 76 °C` | 峰值点 |
+| **`+1200 MHz`** | `21405 MT/s` | **`3613`** | **`76 / 82 / 109`** | `252 W` | `54 / 70 / 70 °C` | **GDDR6X ECC 纠错悬崖（暴跌 46%！）** |
+
+> 锁定 **`+800 MHz`（`20605 MT/s`）**，留出 **400 MHz** 长期高温安全冗余。
+
+### 三方终极对决（60s，统一 `Mem +800 MHz`）
+
+| 档位 | Score | **FPS (min/avg/max)** | 稳态核心 | 功耗 | Tcore/Thot/Tvram | 决策 |
+|---|---:|---:|---:|---:|---:|---|
+| **`final_a: 900mV @ 1965 (PL100%)`** | `8758` | **`139 / 146 / 149`** | **`1950 MHz`** | **`336 W`** | **`59 / 76 / 74 °C`** | **当选最终档（1% Low 最稳）** |
+| `final_b: 925mV @ 2010 (PL100%)` | `7815` | `24 / 131 / 151` | `1985 MHz` | `313 W` | `61 / 80 / 74 °C` | 剧烈卡顿掉帧，舍弃 |
+| `final_c: 925mV @ 2010 (PL105%)` | `8916` | `132 / 148 / 152` | `1996 MHz` | `367 W` | `63 / 82 / 76 °C` | +31W 且最低帧不如 `final_a`，舍弃 |
+
+---
+
+## Phase 3：CPU 性能验证与 Windows 低延迟调度优化
+
+- **Cinebench R23 基线**：多核 **`24,144 pts`**（无降频/无时钟拉伸，满载全核估算均值 `4795 MHz` ≈ `53P/41E` 理论均值 `4820 MHz`），单核 **`2,037 pts`**。
+- **隐藏电源计划优化**（[scripts/apply_fps_tweaks.ps1](../scripts/apply_fps_tweaks.ps1)）：
+  - `CPMINCORES`: `4% → 100%`
+  - `CPMINCORES1`: `0% → 100%`
+  - `PERFEPP`: `5 → 0`
+  - `SCHEDPOLICY`: `5 → 2`（优先高性能核）
+  - `SHORTTHREADPOLICY`: `5 → 2`（短线程优先高性能核）
+- *Process Lasso 调整历程*：最初为 Apex / 三角洲 / 无畏契约配置了 `P-core (0-11)` 与 `OC_Lab_ProcessLasso_Gov` 静默开机任务；后续用户倾向精简后台，且电源方案已覆盖 80%–90% 调度收益，故已按要求 **彻底移除 `OC_Lab_ProcessLasso_Gov` 任务**。
+
+---
+
+## Phase 4：32.9 分钟四阶段联合压力测试
+
+使用 [scripts/run_stress_suite.ps1](../scripts/run_stress_suite.ps1) 全程自动编排（沙箱目录运行，不污染原图吧工具箱配置）：
+
+| 阶段 | 测试项 | 结果 | 硬件事件 |
+|---|---|---|---|
+| **S1（8m）** | Cinebench R23 多核持续烤机 | **`CB 24,266.98 pts`**（PASS） | `WHEA=0 / TDR=0` |
+| **S2（8m）** | Prime95 Blend 20 线程（CPU + DDR4-4000 G1） | 320K & 4K FFT 全过，**`0 Errors`**（PASS） | `WHEA=0 / TDR=0` |
+| **S3（6m）** | TestMem5 `1usmus v3`（83% ≈ 27.2 GB） | **`0 Errors`**（PASS） | `WHEA=0 / TDR=0` |
+| **S4（10m）** | RTX 3080（6GB 显存压测 + 花屏扫描）+ 24 轮 CPU 脉冲双烤 | `CoreMax=58°C / HotspotMax=75°C / VRAMMax=84°C / PwrAvg=327W PwrMax=332W / Artifact=False`（PASS） | `WHEA=0 / TDR=0` |
+| **终审** | 全程 System 日志检查 | **`OVERALL PASS=True`** | **`WHEA=0 / TDR=0`** |
+
+---
+
+## Phase 5：开机自启与 XTU 现状核查
+
+- 通过 [scripts/persist_startup.ps1](../scripts/persist_startup.ps1) 将 `final_a` 写入 Afterburner `[Startup]` 与 `[Profile3]`，注册计划任务 `OC_Lab_Afterburner_Apply`（登录后 5s 最高权限最小化启动）。
+- 用户安装 `XTUSetup_7.14.2.135` 并重启后核查：
+  - `OC_Lab_Afterburner_Apply` 自动生效成功。
+  - 新版 XTU 仅含 `Client\PerfTune.exe` 与 `XtuUiLauncher.exe`（不再附带 `XtuCLI.exe`）。
+- 按用户要求移除 `OC_Lab_ProcessLasso_Gov` 任务。
+
+---
+
+## Phase 6：BIOS 进阶调优与高温联合复检
+
+用户按 [docs/BIOS_GUIDE.md](BIOS_GUIDE.md) 进 BIOS 完成操作后回传 7 张实拍截图并重启：
+- **Resizable BAR**：`Above 4G` + `Re-Size BAR` = `Enabled`，`CSM` = `Disabled`，`Windows UEFI 模式` → `nvidia-smi -q` 证实 **`BAR1 = 16384 MiB`**！
+- **双面三星 B-Die 内存时序**（CPU-Z 实测生效）：保持 Gear 1、`CL15-16-16-28-44 2T`（`MC ~1.510V`），**`tRFC 700 → 340`**、`tREFI 15600 → 65535`、`tRRDS/L 8/11 → 4/4`、`tFAW 42 → 16`、`tWR=16`、`tRTP 12 → 8`、`tWTR_L/S=12/4`、`tCWL=14`。
+- **开机事件核查**：发现 1 条 `WHEA ID=3`（`LevelDisplayName = Information`），确认属 ReBAR/BAR1 空间切换的常规通知，非硬件报错。
+- **10 分钟热浸复检**：运行 `TM5 Absolut @ anta777`（20 线程 ≈ 23GB）并于第 4 分钟起叠加 RTX 3080 满载（`348–361W / 61°C`）加热机箱 → **`TM5_Errors = 0 | WHEA(17/18/19) = 0 | TDR(4101) = 0`**！
+  - *季节提醒*：压测当天室温偏低（显卡待机仅 `18–20°C`），夏天若机箱升温后偶发蓝屏/闪退，将 `tREFI` 从 `65535` 回退到 `32768` 即可根治。
+
+---
+
+## Phase 7：继续调 CPU 与 Ring 的 ROI 评估
+
+结合华硕 BIOS AI 预测数据（**`SP = 66`**、散热 `156 pts`、`Heavy Cache` 预测上限 `5009 MHz`、`P-Core 5300MHz` 需 `1.241/1.311V`）：
+- **`Ring 45x → 47x`**：+0.5%~1.5% 均帧 / +1%~3% 1% Low（代价小，可作为收尾选试项）
+- **`P-Core 53x → 54x`**：+0.5%~1.5% 帧率，但需加压 `+0.04~0.06V`、功耗暴涨 +25~40W（不推荐）
+- **`E-Core 41x → 42~43x`**：游戏 0%~0.3%（完全没必要）
+- **结论**：当前主机已处于甜点 **92%–95% 完工度**，推荐直接封箱或仅按需轻试 `Ring 47x`。

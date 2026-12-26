@@ -1,0 +1,74 @@
+﻿=== STRESS SUITE STARTED: 2026-12-26T14:13:26.0204481+08:00 ===
+[14:13:26] === STAGE 1: Cinebench R23 Multi-Core 8-min Soak ===
+[14:21:46] STAGE 1 DONE: exit=0 | CB 24266.98 (0.00)
+[14:21:47] STAGE 1 Event Check -> WHEA=0 | TDR(4101)=0
+[14:21:47] === STAGE 2: Prime95 Blend (CPU + DDR4-4000 Gear 1 IMC/RAM) 8-min ===
+[14:22:56]   Prime95 @ 60s/480s | EstAvgClock=4795MHz
+[14:23:57]   Prime95 @ 120s/480s | EstAvgClock=4795MHz
+[14:24:58]   Prime95 @ 180s/480s | EstAvgClock=4480MHz
+[14:25:59]   Prime95 @ 240s/480s | EstAvgClock=4165MHz
+[14:27:00]   Prime95 @ 300s/480s | EstAvgClock=4130MHz
+[14:28:01]   Prime95 @ 360s/480s | EstAvgClock=4200MHz
+[14:29:01]   Prime95 @ 420s/480s | EstAvgClock=4060MHz
+[14:30:02]   Prime95 @ 480s/480s | EstAvgClock=3990MHz
+[14:30:04] STAGE 2 DONE: errors=0 | elapsed=480s | results=[[Sat Dec 26 14:24:22 2026]
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 4K (thread 1 of 2) passed!
+Self-test 4K (thread 2 of 2) passed!
+Self-test 4K (thread 1 of 2) passed!
+Self-test 4K (thread 2 of 2) passed!
+Self-test 4K (thread 2 of 2) passed!
+Self-test 4K (thread 1 of 2) passed!
+Self-test 4K (thread 2 of 2) passed!
+Self-test 4K (thread 2 of 2) passed!
+Self-test 4K (thread 2 of 2) passed!
+Self-test 4K (thread 1 of 2) passed!
+Self-test 4K (thread 1 of 2) passed!
+Self-test 4K passed!
+Self-test 4K (thread 1 of 2) passed!
+Self-test 4K passed!
+Self-test 4K passed!
+Self-test 4K passed!
+Self-test 4K passed!
+Self-test 4K passed!
+Self-test 4K passed!
+[Sat Dec 26 14:29:27 2026]
+Self-test 4K passed!]
+[14:30:04] STAGE 2 Event Check -> WHEA=0 | TDR(4101)=0
+[14:30:04] === STAGE 3: TestMem5 (TM5 1usmus v3) 6-min RAM/IMC Validation ===
+[14:31:08]   TM5 @ 60s/360s running...
+[14:32:08]   TM5 @ 120s/360s running...
+[14:33:08]   TM5 @ 180s/360s running...
+[14:34:08]   TM5 @ 240s/360s running...
+[14:35:08]   TM5 @ 300s/360s running...
+[14:36:08]   TM5 @ 360s/360s running...
+[14:36:10] STAGE 3 DONE: errors=0 | elapsed=360s
+-------- TestMem5 0.13.1 2026-12-26 14:30 --------
+0:00:00  Configuration: 1usmus v3 @ 1usmus
+0:00:00  Testing 1360 MB x 20 (83%) out of 32578 MB
+[14:36:10] STAGE 3 Event Check -> WHEA=0 | TDR(4101)=0
+[14:36:10] === STAGE 4: Dual Stress 10-min (GPU+6GB VRAM+Artifact Scan + Pulsed CPU Transients) ===
+[14:37:52]   Dual Stress cycle 4 -> GPU: 1950 MHz, 10301 MHz, 324.40 W, 51, 51 %
+[14:39:34]   Dual Stress cycle 8 -> GPU: 1845 MHz, 10301 MHz, 327.63 W, 55, 55 %
+[14:41:16]   Dual Stress cycle 12 -> GPU: 1920 MHz, 10301 MHz, 326.65 W, 56, 57 %
+[14:42:58]   Dual Stress cycle 16 -> GPU: 1875 MHz, 10301 MHz, 328.65 W, 57, 58 %
+[14:44:40]   Dual Stress cycle 20 -> GPU: 1905 MHz, 10301 MHz, 331.57 W, 58, 59 %
+[14:46:21]   Dual Stress cycle 24 -> GPU: 1965 MHz, 10301 MHz, 108.94 W, 48, 59 %
+[14:46:21] STAGE 4 DONE: CoreMax=58C | HotspotMax=75C | VRAMMax=84C | PwrAvg=327W PwrMax=332W | ClkMin=1816MHz ClkAvg=1888MHz | ArtifactHit=False
+[14:46:21] STAGE 4 Event Check -> WHEA=0 | TDR(4101)=0
+[14:46:21] === FINAL SUITE EVENT CHECK (FULL RUN) ===
+[14:46:22] FULL SUITE Event Check -> WHEA=0 | TDR(4101)=0
+[14:46:22] === STRESS SUITE FINISHED in 32.9 min | OVERALL PASS=True ===
