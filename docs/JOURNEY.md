@@ -144,3 +144,30 @@
      - 核心：`1936–1950 MHz` | 显存：**`20605 MT/s`（`+800 MHz`）** | 功耗：**`322–327 W`**
      - 温度：核心 **`49°C`** / 热点 **`67°C`** / 显存 **`60°C`** | 原生 VBIOS 风扇自动调速 **`45%–46%`**。
      - 原始 CSV 见 `results/gpu_csv/gpu_no_ab_verify_fm2.csv`。
+
+---
+
+## Phase 9：三角洲卡顿/闪退深挖、IRQ 解绑与方案 A 定稿
+
+1. **首轮 LatencyMon 定位出历史遗留硬绑**：
+   - 注册表查实 RTX 3080 的 `Affinity Policy` 存在手动死绑 **`CPU 10`**（`DevicePolicy=4`、`AssignmentSetOverride=00-04-...` = `0x0400`），与 `CPU 10 Interrupt cycletime = 82.90`、`dxgkrnl 4.22ms` 完美吻合。
+   - **修复**：备份后删除 `DevicePolicy`/`AssignmentSetOverride` 恢复默认分发，并将 `卓越性能` 电源方案 5 项隐藏参数还原回原始默认值（`CPMINCORES=4`, `CPMINCORES1=0`, `PERFEPP=5`, `SCHEDPOLICY=5`, `SHORTTHREADPOLICY=5`）。
+   - **效果**：重启后 `CPU 10` 中断负载 **`82.90 → 2.15`（↓97.4%）**，重置着色器后 Hard Pagefaults **`178,487 → 1,799`**。
+2. **30 分钟 `TM5 Absolut @ anta777` 内存专测**：
+   - 20 线程满载 `1072 MB × 20`（可用内存 `1.4–1.5 GB`）跑满 1800s → **`TM5_Errors = 0 | WHEA(17/18/19) = 0 | TDR(4101) = 0`**（见 `results/tm5_30min_report.txt`）。
+3. **三角洲烽火模式丢烟闪退（`20:17`）与历史蓝屏复盘**：
+   - 实锤证据：`20:17:33/36/40` 连爆 3 次 **`nvlddmkm Event 153`** + **`LiveKernelEvent 141`** + 游戏日志 `D3D12SubmissionThread Hang` → `final_a`（`900mV` 硬拉 `+165 MHz` + 显存 `+800 MHz`）在 DX12 烟雾瞬态下电压余量不足。
+   - 同步查出 4 条历史蓝屏转储：`2026/12/10 0x0A`、`12/26 14:12 0x0A`、`12/26 15:22 0x1A (41792)`、`12/26 15:27 0x139`（已记入维护提醒：夏天或偶发蓝屏时将 `tREFI 65535→32768`、`tRFC 340→360`）。
+4. **切换至稳健「方案 A」（零后台生效）**：
+   - 曲线改为 **`950 mV @ 1950 MHz`**（默认 `1890 MHz`，仅温和拉 **`+60 MHz`**），显存退至 **`+400 MHz`（`19805 MT/s`）**，`PL=100%`（370W），原生 VBIOS 风扇。
+   - 30s FurMark 2 零后台复测：`138/148/152 FPS`、`1920–1936 MHz`、`19805 MT/s`、`356–360W`、`62/80/72°C`、风扇 `47–48%`（CSV 见 `results/gpu_csv/gpu_planA_950mv_1950_m400_fm2.csv`）。
+
+---
+
+## Phase 10：2h46m 实战验证与火绒硬缺页排查
+
+- 连续 2 小时+ 三角洲实战全程丝滑零闪退，过去 3 小时 `System` 日志错误数 **`0`**。
+- 解析 `02:46:22` 完整 LatencyMon 文本报告（见 `results/latencymon_2h46m_report.txt`）：
+  - `23:48` 的 `8681.40 µs` / `5.73 ms` 红条与 `21:32`（`00:15:42`）逐位一致（未清零），后 **2.5 小时零新高**。
+  - 平均中断→进程延迟 **`8.06 µs`**，平均中断→DPC 延迟 **`4.10 µs`**，**`99.9968%`（26,364,716 / 26,365,552 次）DPC 耗时 `< 250 µs`**，`≥ 4ms` 仅 `6` 次。
+  - 抓到真实硬缺页大户：**`hipsdaemon.exe`（火绒安全软件）占全机 `215,721 / 278,598`（77.4%）** → 整理出 13 个本地游戏根目录清单 [docs/HUORONG_WHITELIST.txt](HUORONG_WHITELIST.txt) 供加入火绒信任区。

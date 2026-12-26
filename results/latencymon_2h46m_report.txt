@@ -1,0 +1,26 @@
+=== LatencyMon v7.40 Summary (2026-12-26 23:48, Duration 02:46:22) ===
+OS: Windows 11 Build 26300 (x64) | BIOS: 4301 | CPU: i5-13600KF (14C/20T) | RAM: 32577 MB
+Note: Highest spikes (8681.40 us / 5731.45 us / 5.08 ms) are identical to the 00:15:42 snapshot
+      from 21:32 (LatencyMon was not cleared), meaning zero new higher spikes during the next 2h30m.
+
+Highest measured interrupt to process latency (us): 8681.40
+Average measured interrupt to process latency (us): 8.063660
+Highest measured interrupt to DPC latency (us):     8678.60
+Average measured interrupt to DPC latency (us):     4.098094
+
+Highest ISR execution time (us): 324.851460 (Wdf01000.sys)
+Total time spent in ISRs (%):    0.001635
+ISR < 250 us: 2,286,499 | 250-500 us: 3 | >= 500 us: 0
+
+Highest DPC execution time (us): 5731.454207 (dxgkrnl.sys)
+Total time spent in DPCs (%):    0.236805
+DPC < 250 us:     26,364,716 (99.9968%)
+DPC 250-500 us:   724        (0.0027%)
+DPC 500-1000 us:  78         (0.0003%)
+DPC 1000-2000 us: 17         (0.00006%)
+DPC 2000-4000 us: 11         (0.00004%)
+DPC >= 4000 us:   6          (0.00002%)
+
+Hard Pagefaults (total): 278,598
+Hardest hit process:     hipsdaemon.exe = 215,721 (77.4%) across 205 processes
+System Events (last 3h): nvlddmkm=0, Display=0, WHEA=0, BugCheck=0

@@ -9,35 +9,35 @@ OS         : Windows 11 Pro for Workstations (Build 26300), VBS=0, HAGS=On, Game
 Display    : 1080p 400Hz (Competitive FPS: Valorant, Delta Force, Apex Legends)
 
 === Before vs After Summary ===
-[GPU RTX 3080 10G]
-- Power Limit   : 370W (100%) -> 370W (100%, hard-capped <=388W for 750W PSU safety)
-- VF Curve      : Stock (power-throttling ~1906MHz) -> Flat 900mV @ 1965MHz (~1950MHz locked)
-- VRAM Clock    : 19005 MT/s (+0) -> 20605 MT/s (+800MHz; avoided +1200MHz ECC cliff -46% FPS)
-- FurMark2 VK   : 145 avg / 140 min FPS -> 146 avg / 139 min FPS (best 1% Low across 3-way showdown)
-- Power Draw    : 368W -> 336W (60s) / 327W avg & 332W peak (10m dual stress)
-- Temps (C/H/M) : 64/80/72 C -> 59/76/74 C (60s) / 58/75/84 C (10m + 6GB VRAM stress)
+[GPU RTX 3080 10G - FINAL PLAN A]
+- Power Limit   : 370W (100%, hard-capped <=388W for 750W PSU safety)
+- VF Curve      : Stock (power-throttling ~1906MHz) -> Flat 950mV @ 1950MHz (+60MHz lift; replaced 900mV final_a after DX12 smoke hang)
+- VRAM Clock    : 19005 MT/s (+0) -> 19805 MT/s (+400MHz; 800MHz below +1200MHz ECC cliff)
+- FurMark2 VK   : 145 avg / 140 min FPS -> 148 avg / 138 min / 152 max FPS (30s zero-BG proof)
+- Power Draw    : 368W -> 356-360W (FurMark2) / ~255W (Delta Force 99% GPU)
+- Temps (C/H/M) : 64/80/72 C -> 62/80/72 C (native VBIOS fan 47-48%)
 - Resizable BAR : OFF (BAR1 = 256 MiB) -> ON (BAR1 = 16384 MiB)
-- Auto-Apply    : Disabled ([Startup] empty) -> apply_gpu_once.ps1 (apply & exit, zero resident OC apps)
-- Zero-BG Proof : 35s FurMark2 VK -> 142/148/151 FPS, 1936-1950MHz, 20605MT/s, 322-327W, 49/67/60 C, VBIOS Fan 45-46%
+- Auto-Apply    : apply_gpu_once.ps1 (apply Profile3 & exit Afterburner/RTSS; zero resident OC apps)
 
 [CPU & RAM (BIOS)]
 - CPU Ratios    : 53x P / 41x E / 45x Ring / PL1=PL2=4095W / SA Override 1.382V
 - CB R23 Scores : Multi 24,144 (1-pass) / 24,267 (8-min soak) | Single 2,037
 - RAM Mode      : DDR4-4000 MT/s Gear 1 (UCLK=2000MHz), 15-16-16-28-44 2T, MC/DRAM ~1.510V
 - tRFC          : 700 -> 340
-- tREFI         : 15600 -> 65535 (passed 10m TM5 Absolut + 6m 358W GPU heat-soak; summer fallback: 32768)
+- tREFI         : 15600 -> 65535 (passed 10m+30m TM5 Absolut; fallback 32768 if hot/BSOD)
 - Secondary     : tRRDS 8->4, tRRDL 11->4, tFAW 42->16, tWR 16, tRTP 12->8, tWTRL 12, tWTRS 4, tCWL 14
 - AIDA64 v8.20  : Read 60763 MB/s | Write 59694 MB/s | Copy 62867 MB/s | Latency 52.1 ns (L1/L2/L3: 0.9/3.9/14.2 ns)
 
-[Windows Power Plan: Ultimate Performance]
-- CPMINCORES        : 4% -> 100%
-- CPMINCORES1       : 0% -> 100%
-- PERFEPP           : 5 -> 0
-- SCHEDPOLICY       : 5 (Auto) -> 2 (Prefer Performant P-Cores)
-- SHORTTHREADPOLICY : 5 (Auto) -> 2 (Prefer Performant P-Cores)
-- ProcessGovernor   : Tested then removed per user preference (zero extra resident service)
+[System IRQ, Power Plan & Cleanliness]
+- GPU IRQ Pin   : Removed CPU 10 hard-pin (DevicePolicy=4) -> Windows default (CPU 10 cycletime 82.90->2.15)
+- Power Plan    : Ultimate Performance restored to original defaults (CPMINCORES=4/0, PERFEPP=5, SCHED=5, SHORT=5)
+- ProcessGov    : Removed startup task (zero resident process)
+- Anti-Cheat    : Clean (no WinRing0 / ThrottleStop / RWEverything)
+- LatencyMon    : 02:46:22 run -> avg int->proc 8.06 us, avg int->DPC 4.10 us, 99.9968% DPC <250 us
+- Hard Faults   : hipsdaemon.exe (Huorong) 215,721 / 278,598 (77.4%) -> 13 game dirs listed in docs/HUORONG_WHITELIST.txt
 
 [Stability Gates]
 - 32.9m 4-stage suite : PASS (CB23 8m + Prime95 Blend 8m + TM5 1usmus 6m + Dual Stress 10m)
 - 10m post-BIOS soak  : PASS (TM5 Absolut + 6m 358W GPU co-load)
-- Hardware Errors     : TM5=0, Prime95=0, Artifacts=False, WHEA(17/18/19)=0, TDR(4101)=0
+- 30m TM5 Absolut     : PASS (20T, 1.4GB free RAM, 0 Error, WHEA=0, TDR=0)
+- 3h real FPS gaming  : PASS (Delta Force + Valorant smooth, last 3h System errors=0)
