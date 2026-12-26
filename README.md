@@ -43,7 +43,8 @@
 | 核心 / 热点温度 | `64 °C / 80 °C` | **`59 °C / 76 °C`**（60s）/ **`58 °C / 75 °C`**（双烤） | **-5 ~ -6 °C** |
 | 显存温度 | `72 °C` | `74 °C`（60s）/ **`84 °C`**（6GB 主动压测） | 安全冗余充足 |
 | Resizable BAR（`BAR1`） | `256 MiB`（关闭） | **`16384 MiB`（已开启）** | **DX12 全显存直访** |
-| 开机自动生效 | `[Startup]` 为空 | 计划任务 **`OC_Lab_Afterburner_Apply`** | 重启自动生效 |
+| 开机自动生效 | `[Startup]` 为空 | **`apply_gpu_once.ps1`**（应用后自动退出，**零常驻**） | 无需挂小飞机/RTSS |
+| 零后台 35s 复测 | — | **`142 / 148 / 151 FPS`** · **`322–327 W`** · `49/67/60°C` | 原生 VBIOS 风扇 `45–46%` |
 
 ### B. 内存与 CPU（BIOS 层）
 
@@ -54,6 +55,9 @@
 | **`tRFC`** | `700` | **`340`**（**-51.4%**） | 双面 B-Die 最大收益项 |
 | **`tREFI`** | `15600` | **`65535`**（**4.2×**） | 夏天若高温偶发报错可退回 `32768` |
 | 副时序 | `tRRDS/L=8/11`, `tFAW=42`, `tRTP=12` | **`tRRDS/L=4/4`, `tFAW=16`, `tWR=16`, `tRTP=8`, `tWTRL/S=12/4`, `tCWL=14`** | 已过 10 分钟 TM5 Absolut + GPU 热浸 |
+| **AIDA64 实测** | — | **`60,763 / 59,694 / 62,867 MB/s` · `52.1 ns`** | L1/L2/L3: `0.9 / 3.9 / 14.2 ns` |
+
+![AIDA64 Post-BIOS](docs/aida64_post_bios.jpg)
 
 ### C. Windows 隐藏电源调度（`卓越性能` 方案，零常驻后台）
 
@@ -98,13 +102,15 @@ CPU-GPU/
 │   ├── BIOS_GUIDE.md                  # ROG STRIX Z690-A D4（4301）精准抄作业单与验稳提示
 │   ├── IMPLEMENTATION_PLAN.md         # 初始执行方案归档
 │   ├── WALKTHROUGH.md                 # 验收报告归档
+│   ├── aida64_post_bios.jpg           # BIOS 调优后 AIDA64 实测截图（52.1 ns）
 │   └── bios_photos/                   # 实拍已生效的 6 张 BIOS 关键截图
 ├── scripts/
 │   ├── ab_curve_tool.ps1              # 解析/生成 MSI Afterburner VFCurve 二进制平曲线工具
+│   ├── apply_gpu_once.ps1             # 零常驻应用脚本：写入 Profile3 后自动退出小飞机/RTSS
 │   ├── run_gpu_cand.ps1               # 自动套用 GPU 参数 + FurMark 2 测分 + 花屏/TDR 监控
 │   ├── apply_fps_tweaks.ps1           # 隐藏电源计划优化（Core Parking / EPP / 线程优先 P 核）
 │   ├── run_stress_suite.ps1           # 32.9 分钟四阶段全自动压力测试编排脚本
-│   ├── persist_startup.ps1            # 写入 [Startup] 并注册最高权限开机延迟任务
+│   ├── persist_startup.ps1            # 切换原生 VBIOS 温控并注册零常驻开机延迟任务
 │   ├── phase1_install_and_backup.ps1  # 提权导出电源方案与工具安装脚本
 │   └── rollback_defaults.ps1          # 一键恢复默认参数与删除开机任务
 └── results/
@@ -130,8 +136,8 @@ CPU-GPU/
    ```powershell
    .\scripts\run_stress_suite.ps1
    ```
-3. **仅启用显卡开机自启（当前已采用方案，零 `ProcessGovernor` 后台）**：
-   - 详见 [scripts/persist_startup.ps1](scripts/persist_startup.ps1)（如不需要 `ProcessGovernor`，可跳过或移除 `OC_Lab_ProcessLasso_Gov` 任务）。
+3. **开机零常驻显卡超频（当前已采用方案，零 `MSIAfterburner` / `RTSS` / `ProcessGovernor` 后台）**：
+   - 运行 [scripts/persist_startup.ps1](scripts/persist_startup.ps1) 注册计划任务 `OC_Lab_Afterburner_Apply`（登录后 5s 调用 [scripts/apply_gpu_once.ps1](scripts/apply_gpu_once.ps1) 写完参数即退出，风扇交回原生硬件 VBIOS 温控）。
 4. **一键恢复默认**：
    ```powershell
    .\scripts\rollback_defaults.ps1

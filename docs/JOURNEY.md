@@ -127,3 +127,20 @@
 - **`P-Core 53x → 54x`**：+0.5%~1.5% 帧率，但需加压 `+0.04~0.06V`、功耗暴涨 +25~40W（不推荐）
 - **`E-Core 41x → 42~43x`**：游戏 0%~0.3%（完全没必要）
 - **结论**：当前主机已处于甜点 **92%–95% 完工度**，推荐直接封箱或仅按需轻试 `Ring 47x`。
+
+---
+
+## Phase 8：AIDA64 实测归档与「零后台」显卡超频升级
+
+1. **AIDA64 v8.20.8100 内存与缓存实测（BIOS 新时序生效后）**：
+   - Read **`60,763 MB/s`** | Write **`59,694 MB/s`** | Copy **`62,867 MB/s`** | **Latency `52.1 ns`**
+   - L1 / L2 / L3 延迟：`0.9 ns / 3.9 ns / 14.2 ns`（截图见 [docs/aida64_post_bios.jpg](aida64_post_bios.jpg)）。
+2. **零后台显卡超频升级（应用完即退出小飞机与 RTSS）**：
+   - 新增 [scripts/apply_gpu_once.ps1](../scripts/apply_gpu_once.ps1)，更新 [scripts/persist_startup.ps1](../scripts/persist_startup.ps1)：
+     - 清空 `[Startup]` / `[Profile3]` 中的 `FanMode=`、`FanSpeed=`，并关闭 `SwAutoFanControl=0`，确保退出小飞机后风扇完全交回微星原生硬件 VBIOS 温控（避免卡死 30%）。
+     - 开机任务 `OC_Lab_Afterburner_Apply` 登录后延迟 5 秒静默写入 `Profile3`，8 秒后自动关闭 `MSIAfterburner` 与 `RTSS`。
+   - **零后台 35s FurMark 2 Vulkan 实测验证**（`MSIAfterburner` / `RTSS` / `ProcessGovernor` 均未运行）：
+     - 帧率：**`142 / 148 / 151 FPS`**（去除后台轮询后最低帧与均帧双双创新高！）
+     - 核心：`1936–1950 MHz` | 显存：**`20605 MT/s`（`+800 MHz`）** | 功耗：**`322–327 W`**
+     - 温度：核心 **`49°C`** / 热点 **`67°C`** / 显存 **`60°C`** | 原生 VBIOS 风扇自动调速 **`45%–46%`**。
+     - 原始 CSV 见 `results/gpu_csv/gpu_no_ab_verify_fm2.csv`。

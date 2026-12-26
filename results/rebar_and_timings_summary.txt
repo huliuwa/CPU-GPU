@@ -17,7 +17,8 @@ Display    : 1080p 400Hz (Competitive FPS: Valorant, Delta Force, Apex Legends)
 - Power Draw    : 368W -> 336W (60s) / 327W avg & 332W peak (10m dual stress)
 - Temps (C/H/M) : 64/80/72 C -> 59/76/74 C (60s) / 58/75/84 C (10m + 6GB VRAM stress)
 - Resizable BAR : OFF (BAR1 = 256 MiB) -> ON (BAR1 = 16384 MiB)
-- Auto-Apply    : Disabled ([Startup] empty) -> Scheduled Task OC_Lab_Afterburner_Apply (Ready)
+- Auto-Apply    : Disabled ([Startup] empty) -> apply_gpu_once.ps1 (apply & exit, zero resident OC apps)
+- Zero-BG Proof : 35s FurMark2 VK -> 142/148/151 FPS, 1936-1950MHz, 20605MT/s, 322-327W, 49/67/60 C, VBIOS Fan 45-46%
 
 [CPU & RAM (BIOS)]
 - CPU Ratios    : 53x P / 41x E / 45x Ring / PL1=PL2=4095W / SA Override 1.382V
@@ -26,6 +27,7 @@ Display    : 1080p 400Hz (Competitive FPS: Valorant, Delta Force, Apex Legends)
 - tRFC          : 700 -> 340
 - tREFI         : 15600 -> 65535 (passed 10m TM5 Absolut + 6m 358W GPU heat-soak; summer fallback: 32768)
 - Secondary     : tRRDS 8->4, tRRDL 11->4, tFAW 42->16, tWR 16, tRTP 12->8, tWTRL 12, tWTRS 4, tCWL 14
+- AIDA64 v8.20  : Read 60763 MB/s | Write 59694 MB/s | Copy 62867 MB/s | Latency 52.1 ns (L1/L2/L3: 0.9/3.9/14.2 ns)
 
 [Windows Power Plan: Ultimate Performance]
 - CPMINCORES        : 4% -> 100%

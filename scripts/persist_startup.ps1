@@ -1,46 +1,39 @@
-$ErrorActionPreference = 'Stop'
-$log = 'D:\OC_Lab\logs\phase6_persist.log'
+﻿$ErrorActionPreference = 'Stop'
+$log = 'D:\OC_Lab\logs\phase6_persist_once.log'
 Start-Transcript -Path $log -Force | Out-Null
 
-# 1. Update Afterburner cfg StartMinimized=1
+# Switch Profile3 & Startup to native VBIOS auto-fan control (FanMode=/FanSpeed= empty)
+# so closing Afterburner never leaves fans locked at fixed 30%!
+$cfg = 'D:\MSI Afterburner\Profiles\VEN_10DE&DEV_2216&SUBSYS_38971462&REV_A1&BUS_1&DEV_0&FN_0.cfg'
+$lines = Get-Content $cfg
+$out = New-Object System.Collections.Generic.List[string]
+$curSec = ''
+foreach ($l in $lines) {
+  if ($l -match '^\[(.+)\]$') { $curSec = $Matches[1] }
+  if (($curSec -eq 'Startup' -or $curSec -eq 'Profile3') -and $l -match '^(FanMode|FanSpeed)=') {
+    $out.Add("$($Matches[1])=")
+  } else {
+    $out.Add($l)
+  }
+}
+[System.IO.File]::WriteAllLines($cfg, $out, [System.Text.Encoding]::ASCII)
+
+# Ensure MSIAfterburner.cfg does not leave SwAutoFanControl overriding VBIOS after exit
 $abCfgPath = 'D:\MSI Afterburner\Profiles\MSIAfterburner.cfg'
 $abTxt = Get-Content $abCfgPath -Raw
 $abTxt = $abTxt -replace 'StartMinimized=\d+', 'StartMinimized=1'
+$abTxt = $abTxt -replace 'SwAutoFanControl=\d+', 'SwAutoFanControl=0'
 [System.IO.File]::WriteAllText($abCfgPath, $abTxt, [System.Text.Encoding]::ASCII)
 
-# 2. Register clean scheduled tasks (AtLogOn, Highest privileges, 5s delay)
+# Update scheduled task OC_Lab_Afterburner_Apply to run apply_gpu_once.ps1 (apply & exit!)
 $trigger = New-ScheduledTaskTrigger -AtLogOn
 $trigger.Delay = 'PT5S'
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -RunLevel Highest -LogonType Interactive
-$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 0)
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 2)
+$action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "c:\Users\Administrator\Desktop\Gemini\超频\scripts\apply_gpu_once.ps1"'
+Register-ScheduledTask -TaskName 'OC_Lab_Afterburner_Apply' -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
 
-$actAB = New-ScheduledTaskAction -Execute 'D:\MSI Afterburner\MSIAfterburner.exe' -Argument '-Profile3' -WorkingDirectory 'D:\MSI Afterburner'
-Register-ScheduledTask -TaskName 'OC_Lab_Afterburner_Apply' -Action $actAB -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
-Write-Host "Registered OC_Lab_Afterburner_Apply"
-
-$pgExe = 'D:\Process Lasso\ProcessGovernor.exe'
-if (Test-Path $pgExe) {
-  $actPG = New-ScheduledTaskAction -Execute $pgExe -Argument '/silent' -WorkingDirectory 'D:\Process Lasso'
-  Register-ScheduledTask -TaskName 'OC_Lab_ProcessLasso_Gov' -Action $actPG -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
-  Write-Host "Registered OC_Lab_ProcessLasso_Gov"
-}
-
-# 3. Start Afterburner with Profile3 and ProcessGovernor live now
-Get-Process -Name 'MSIAfterburner' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep -Seconds 2
-$psi = New-Object System.Diagnostics.ProcessStartInfo
-$psi.FileName = 'D:\MSI Afterburner\MSIAfterburner.exe'
-$psi.Arguments = '-Profile3'
-$psi.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Minimized
-[System.Diagnostics.Process]::Start($psi) | Out-Null
-
-if ((Test-Path $pgExe) -and -not (Get-Process -Name 'ProcessGovernor' -ErrorAction SilentlyContinue)) {
-  $psi2 = New-Object System.Diagnostics.ProcessStartInfo
-  $psi2.FileName = $pgExe
-  $psi2.Arguments = '/silent'
-  $psi2.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden
-  [System.Diagnostics.Process]::Start($psi2) | Out-Null
-}
-Start-Sleep -Seconds 3
+# Execute right now to apply & exit cleanly!
+& 'c:\Users\Administrator\Desktop\Gemini\超频\scripts\apply_gpu_once.ps1'
 
 Stop-Transcript | Out-Null
