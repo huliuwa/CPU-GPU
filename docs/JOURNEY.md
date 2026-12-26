@@ -171,3 +171,12 @@
   - `23:48` 的 `8681.40 µs` / `5.73 ms` 红条与 `21:32`（`00:15:42`）逐位一致（未清零），后 **2.5 小时零新高**。
   - 平均中断→进程延迟 **`8.06 µs`**，平均中断→DPC 延迟 **`4.10 µs`**，**`99.9968%`（26,364,716 / 26,365,552 次）DPC 耗时 `< 250 µs`**，`≥ 4ms` 仅 `6` 次。
   - 抓到真实硬缺页大户：**`hipsdaemon.exe`（火绒安全软件）占全机 `215,721 / 278,598`（77.4%）** → 整理出 13 个本地游戏根目录清单 [docs/HUORONG_WHITELIST.txt](HUORONG_WHITELIST.txt) 供加入火绒信任区。
+
+---
+
+## Phase 11：合并 `huliuwa/fps-dpc-tuner`（统一主基线）
+
+- 将作者早先的 [`huliuwa/fps-dpc-tuner`](https://github.com/huliuwa/fps-dpc-tuner) 完整并入 `dpc_tuner/`，并继承 MIT `LICENSE`：
+  - **解开关键历史谜团**：Phase 9 中发现的 `RTX 3080 → CPU 10` 死绑正是源自 `fps-dpc-tuner` 早期为《无畏契约》（DX11）验证的配置（55m54s 全绿）。
+  - **演进结论**：同一台主机切换至《三角洲行动》（DX12）后，`CPU 10` 单核隔离反而出现 `82.90 cycletime` / `4.22 ms dxgkrnl` 拥堵；解除后结合 **方案 A（`950mV@1950 +400`，零后台）** + **`52.1 ns` 内存**，实现 **无畏契约 + 三角洲双游戏全程丝滑零报错**。
+  - 已更新主配置 `dpc_tuner/profiles/my_pc_13600kf_z690.json` 为 `"irqAffinity": []`，旧版留档为 `my_pc_13600kf_z690_archived_cpu10.json`，原仓库完整历史实测保留于 `dpc_tuner/docs/LEGACY_FPS_DPC_TUNER_README.md`。

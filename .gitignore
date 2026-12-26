@@ -15,3 +15,7 @@ nvidia_smi_baseline.txt
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# fps-dpc-tuner local outputs
+reports/
+backups/

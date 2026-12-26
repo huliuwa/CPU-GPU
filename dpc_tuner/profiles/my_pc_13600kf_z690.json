@@ -1,0 +1,37 @@
+﻿{
+  "name": "i5-13600KF + ROG STRIX Z690-A D4 + RTX 3080 (CURRENT 2026-12-26, Verified Default IRQ)",
+  "notes": "Merged & updated primary profile as of 2026-12-26. In earlier Valorant DX11 testing (fps-dpc-tuner 55m54s), isolating RTX 3080 -> CPU 10 performed cleanly. In later Delta Force DX12 testing (2026-12-26), CPU 10 hit 82.90 cycletime / 4.22ms dxgkrnl DPC spikes; removing the CPU 10 pin reduced CPU 10 load by 97.4% (to 2.15), and a 2h46m LatencyMon run averaged 8.06 us interrupt->process (99.9968% DPC < 250 us) with 0 System/GPU errors across 3h of Valorant + Delta Force. Active GPU OC is Plan A (950mV @ 1950MHz + Mem +400MHz, zero-resident apply_gpu_once.ps1). USB xHCI & GPU IRQ both remain on OS default.",
+  "cpuTopology": {
+    "pCores": "0-11 (HT pairs: 0/1, 2/3, 4/5, 6/7, 8/9, 10/11)",
+    "eCores": "12-19"
+  },
+  "whitelistKeywords": [
+    "Razer",
+    "ACE",
+    "Viper",
+    "BlackShark"
+  ],
+  "cleanup": {
+    "disableUsbPowerSaving": true,
+    "disableHidEpmAndD3Regex": [
+      "1532&PID_00A5",
+      "1532&PID_00A6",
+      "1532&PID_0529",
+      "41E4&PID_2116"
+    ],
+    "disableServices": [
+      "AsusUpdateCheck"
+    ],
+    "disablePnpInstanceRegex": [
+      "^ROOT\\\\MICSTREAMV2\\\\",
+      "^ROOT\\\\MEDIA\\\\0000$",
+      "^ROOT\\\\UNNAMED_DEVICE\\\\0000$",
+      "^HDAUDIO\\\\FUNC_01&VEN_10DE",
+      "^USB\\\\VID_8087&PID_0026"
+    ],
+    "disableTaskLike": [
+      "NVIDIA App SelfUpdate*"
+    ]
+  },
+  "irqAffinity": []
+}

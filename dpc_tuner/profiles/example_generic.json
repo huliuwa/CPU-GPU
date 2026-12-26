@@ -1,0 +1,29 @@
+{
+  "name": "Generic FPS Tuning Profile (Template)",
+  "notes": "Run scripts/01_audit.ps1 + LatencyMon first, then replace deviceMatch and cpu indexes with YOUR idle physical cores (never guess).",
+  "whitelistKeywords": [
+    "ACE",
+    "Vanguard",
+    "Riot",
+    "EasyAntiCheat"
+  ],
+  "cleanup": {
+    "disableUsbPowerSaving": true,
+    "disableHidEpmAndD3Regex": [],
+    "disableServices": [],
+    "disablePnpInstanceRegex": [],
+    "disableTaskLike": []
+  },
+  "irqAffinity": [
+    {
+      "label": "USB xHCI Host Controller (set cpu after LatencyMon)",
+      "deviceMatch": "USB xHCI Compliant Host Controller",
+      "cpu": 8
+    },
+    {
+      "label": "Dedicated GPU (replace exact DeviceDesc from 01_audit.ps1 section 6)",
+      "deviceMatch": "NVIDIA GeForce RTX 4080",
+      "cpu": 10
+    }
+  ]
+}

@@ -1,6 +1,8 @@
-# CPU-GPU 超频、低延迟排查与 1080p 400Hz FPS 定稿档案
+# CPU-GPU — 超频压测 × DPC 低延迟调优一体化档案
 
-本项目完整记录了一台 **i5-13600KF + ROG STRIX Z690-A D4 + 双面三星 B-Die DDR4-4000 + 微星 RTX 3080 10G** 主机从零开始的调优、压测、实战翻车排查（三角洲烟雾闪退 + LatencyMon + GPU IRQ 解绑）到 **最终稳定定稿** 的全部脚本、数据、截图与可视化图表。
+> **本仓库已合并原 [`huliuwa/fps-dpc-tuner`](https://github.com/huliuwa/fps-dpc-tuner) 工具箱，并以 2026-12-26 最新实测状态作为唯一主基线。**
+
+完整记录一台 **i5-13600KF + ROG STRIX Z690-A D4 + 双面三星 B-Die DDR4-4000 + 微星 RTX 3080 10G（1080p 400Hz）** 主机从底层体检、DPC/IRQ 诊断、USB/HID 省电清理、显卡降压超频、BIOS 内存小参收紧、32.9 分钟四阶段联合烤机、30 分钟 TM5 Absolut 专测，到三角洲烟雾闪退与 LatencyMon 排查的 **完整可复现闭环**。
 
 ![Final Overview Dashboard](docs/charts/03_final_overview_dashboard.png)
 
@@ -93,8 +95,13 @@ flowchart TD
 
 ```text
 CPU-GPU/
-├── README.md                          # 定稿总览、对比表、图表与实拍截图
-├── .gitignore                         # 忽略本地敏感备份（backup_*/、*.reg、*.pow、cpuz_*.txt）
+├── README.md                          # 一体化定稿总览、对比表、图表与实拍截图
+├── LICENSE                            # MIT 许可证（继承自 fps-dpc-tuner）
+├── .gitignore                         # 忽略本地敏感备份（backup_*/、reports/、backups/ 等）
+├── dpc_tuner/                         # 已合并的原 huliuwa/fps-dpc-tuner 通用低延迟工具箱
+│   ├── scripts/                       # 01_audit / 02_backup / 03_cleanup / 04_irq_split / 05_win32_priority
+│   ├── profiles/                      # 当前默认 IRQ 主配置 + 旧 CPU 10 归档 + 通用模板
+│   └── docs/                          # METHODOLOGY / BIOS_AND_USB_CHECKLIST / 历史 README 归档
 ├── docs/
 │   ├── charts/                        # 3 张高清深色可视化汇总图表（由 generate_charts.ps1 生成）
 │   ├── latencymon/                    # 7 张关键 LatencyMon 排查对照截图
@@ -126,7 +133,42 @@ CPU-GPU/
     └── gpu_csv/                       # 全部 FurMark 2 逐帧 CSV（含最终方案 A）
 ```
 
-> **长期维护提醒**
-> 1. 平时打游戏**无需常驻小飞机 / RTSS**；如需查看单局 LatencyMon，先点 `Stop → Clear` 重新计时。
-> 2. 历史转储曾记录 `12/10 0x0A`、`12/26 14:12 0x0A`、`15:22 0x1A`、`15:27 0x139` 共 4 次蓝屏；若夏天室温升高或偶发蓝屏，进 BIOS 将 `tREFI 65535 → 32768`、`tRFC 340 → 360`。
-> 3. **隐私声明**：`backup_20261226/`（含注册表导出、电源方案、序列号日志）已通过 `.gitignore` 严格排除，仅留存于本机。
+> **长期维护与合并演进提醒**
+> 1. **与原 `fps-dpc-tuner` 的关键演进（务必注意！）**：原 `fps-dpc-tuner` 在《无畏契约》55m54s DX11 测试中采用「释放 USB xHCI + 仅隔离 `RTX 3080 → CPU 10`」并取得了全绿成绩；但在 **2026-12-26《三角洲行动》DX12 实测** 中，`CPU 10` 出现 `82.90 cycletime` / `4.22 ms dxgkrnl` 拥堵。**解除 `CPU 10` 死绑恢复 Windows 默认动态分发后**，`CPU 10` 负载暴降 **97.4%**，2h46m 平均中断延迟 **`8.06 µs`**（`99.9968% < 250 µs`），双游戏 3 小时零报错！因此主配置 `dpc_tuner/profiles/my_pc_13600kf_z690.json` 已更新为 **`"irqAffinity": []`**，旧版归档在 `my_pc_13600kf_z690_archived_cpu10.json`。
+> 2. **保留的通用避坑红线（继承自 `fps-dpc-tuner`）**：
+>    - 玩《三角洲行动》(ACE) **慎用 `Raw Accel`**（社区有误伤封禁风险）；
+>    - **严禁强制开启 HPET**（`bcdedit` 中勿加 `useplatformclock`）；
+>    - **勿改小 `MouseDataQueueSize`**，以免 4K/8KHz 高回报率丢包断触；
+>    - Win11 最新版默认 **保留 MPO 与 `Hardware: Independent Flip`**；
+>    - 关闭外设省电别漏底层 HID 注册表 **`EnhancedPowerManagementEnabled=0`** 与 **`AllowIdleIrpInD3=0`**（已集成在 `dpc_tuner/scripts/03_cleanup_common.ps1`）。
+> 3. 平时打游戏**无需常驻小飞机 / RTSS**；如需查看单局 LatencyMon，先点 `Stop → Clear` 重新计时。
+> 4. 历史转储曾记录 `12/10 0x0A`、`12/26 14:12 0x0A`、`15:22 0x1A`、`15:27 0x139` 共 4 次蓝屏；若夏天室温升高或偶发蓝屏，进 BIOS 将 `tREFI 65535 → 32768`、`tRFC 340 → 360`。
+> 5. **隐私声明**：`backup_20261226/`、`reports/`、`backups/` 均已通过 `.gitignore` 严格排除，仅留存于本机。
+
+---
+
+## 六、原 `fps-dpc-tuner` 整合工具箱（`dpc_tuner/`）
+
+除上述超频/压测脚本外，原 `fps-dpc-tuner` 通用诊断与清理工具箱已完整保留在 [`dpc_tuner/`](dpc_tuner/) 目录，适合任意 Windows 11 FPS 主机复用：
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+# 1. 备份系统状态 + 只读全面体检
+.\dpc_tuner\scripts\02_backup.ps1
+.\dpc_tuner\scripts\01_audit.ps1
+
+# 2. 精准清理（USB 省电 / 底层 HID EPM+D3 / 孤儿服务 / 虚拟音频 / 自更新）
+.\dpc_tuner\scripts\03_cleanup_common.ps1 -ProfilePath .\dpc_tuner\profiles\my_pc_13600kf_z690.json
+
+# 3.（可选）中断拆核预览（当前主配置 irqAffinity=[] 默认不死绑）
+.\dpc_tuner\scripts\04_irq_split.ps1 -ProfilePath .\dpc_tuner\profiles\my_pc_13600kf_z690.json -WhatIfOnly
+
+# 4.（可选）即时切换 Win32PrioritySeparation（无需重启）
+.\dpc_tuner\scripts\05_win32_priority.ps1 -Value 40
+```
+
+- 完整诊断 SOP：[dpc_tuner/docs/METHODOLOGY.md](dpc_tuner/docs/METHODOLOGY.md)
+- 物理 USB / BIOS / 反作弊红线清单：[dpc_tuner/docs/BIOS_AND_USB_CHECKLIST.md](dpc_tuner/docs/BIOS_AND_USB_CHECKLIST.md)
+- 原 `fps-dpc-tuner` 历史实测（无畏 55m54s / 三角洲 56m56s）：[dpc_tuner/docs/LEGACY_FPS_DPC_TUNER_README.md](dpc_tuner/docs/LEGACY_FPS_DPC_TUNER_README.md)
+- 许可证：[LICENSE](LICENSE)（MIT）
