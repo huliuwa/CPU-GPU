@@ -1,0 +1,119 @@
+﻿=== SUPER MEMORY STRESS SUITE STARTED: 2027-01-02 01:32:43 ===
+[01:32:43] === STAGE 1: TM5 Absolut @ anta777 (40 min: 20m cold + 18m GPU 356W heat-soak + 2m tail) ===
+[01:32:43] TM5 elevated agent launched (UAC accepted if running). Waiting up to 35s for TM5 PID...
+[01:32:46] TM5 started (PID=46272)
+[01:33:18] Progress 0/40 min | FreeRAM=1.29GB | GPU=42C/91.51W/1605MHz/9901MHz/Fan30% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 1,427 || CTRL: Uncommitted, MB || CTRL...]
+[01:37:54] Progress 5/40 min | FreeRAM=3.48GB | GPU=31C/18.39W/210MHz/405MHz/Fan0% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 3,552 || CTRL: Uncommitted, MB || CTRL...]
+[01:43:02] Progress 10/40 min | FreeRAM=3.53GB | GPU=32C/24W/210MHz/405MHz/Fan0% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 3,629 || CTRL: Uncommitted, MB || CTRL...]
+[01:48:09] Progress 15/40 min | FreeRAM=3.57GB | GPU=34C/26.07W/210MHz/405MHz/Fan0% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 3,662 || CTRL: Uncommitted, MB || CTRL...]
+[01:52:44] >>> STARTING GPU HEAT-SOAK: FurMark 2 Vulkan 1080p (18 min, 6GB VRAM + Artifact Scan)
+[01:52:45] Progress 20/40 min | FreeRAM=3.53GB | GPU=36C/26.2W/210MHz/405MHz/Fan0% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 3,667 || CTRL: Uncommitted, MB || CTRL...]
+[01:53:16] Progress 20/40 min | FreeRAM=0.2GB | GPU=52C/306.72W/1935MHz/9901MHz/Fan0% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 198 || CTRL: Uncommitted, MB || CTRL: ...]
+[01:53:47] Progress 21/40 min | FreeRAM=0.42GB | GPU=57C/287.29W/1920MHz/9901MHz/Fan30% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 449 || CTRL: Uncommitted, MB || CTRL: ...]
+[01:57:53] Progress 25/40 min | FreeRAM=0.43GB | GPU=64C/299.35W/1920MHz/9901MHz/Fan41% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 450 || CTRL: Uncommitted, MB || CTRL: ...]
+[02:03:00] Progress 30/40 min | FreeRAM=0.44GB | GPU=63C/297.48W/1920MHz/9901MHz/Fan43% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 458 || CTRL: Uncommitted, MB || CTRL: ...]
+[02:08:06] Progress 35/40 min | FreeRAM=0.45GB | GPU=63C/298.3W/1920MHz/9901MHz/Fan44% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 469 || CTRL: Uncommitted, MB || CTRL: ...]
+[02:11:09] >>> GPU HEAT-SOAK ENDED
+[02:12:43] Progress 40/40 min | FreeRAM=6.53GB | GPU=40C/36.07W/225MHz/810MHz/Fan0% | WHEA=0 TDR=0 NV153=0 | UI=[WIN: TestMem5  0.13.1 || CTRL: Configuration || CTRL: Absolut @ anta777 || CTRL: Tested, MB || CTRL: 20,480 || CTRL: CPU threads || CTRL: 20 || CTRL: Used threads || CTRL: 20 || CTRL: Free, MB || CTRL: 6,695 || CTRL: Uncommitted, MB || CTRL...]
+[02:12:43] Stage 1 reached 40 min target.
+[02:12:50] --- STAGE 1 RAW TM5 LOG ---
+-------- TestMem5 0.13.1 2027-01-02 1:32 --------
+0:00:00  Configuration: Absolut @ anta777
+0:00:00  Testing 1024 MB x 20 (62%) out of 32578 MB
+[02:12:50] --- STAGE 1 FINAL UI SNAPSHOT ---
+WIN: TestMem5  0.13.1
+CTRL: Configuration
+CTRL: Absolut @ anta777
+CTRL: Tested, MB
+CTRL: 20,480
+CTRL: CPU threads
+CTRL: 20
+CTRL: Used threads
+CTRL: 20
+CTRL: Free, MB
+CTRL: 6,695
+CTRL: Uncommitted, MB
+CTRL: 7,136
+CTRL: Pages per second
+CTRL: 6,092
+CTRL: Status
+CTRL: Elapsed
+CTRL: 0:39:37
+CTRL: Remaining
+CTRL: 0:50:23
+CTRL: Cycle
+CTRL: 1
+CTRL: Test
+CTRL: 27 / 31
+CTRL: Errors
+CTRL: 0
+CTRL: Log
+CTRL: Settings
+CTRL: #32513
+CTRL: Got It
+WIN: MSCTFIME UI
+WIN: Default IME
+[02:12:51] HEAT-SOAK SUMMARY: CoreMax=64C | HotspotMax=81C | VRAMMax=86C | PwrAvg=297W PwrMax=319W | ArtifactHit=False
+[02:12:51] STAGE 1 DONE: pass=True | tm5Errors=0 | completedEarly=False | WHEA=0 TDR=0 NV153=0
+[02:12:51] === STAGE 2: Prime95 Large FFTs (128K-8192K, 16GB RAM, 10 min IMC/SA test) ===
+[02:15:01]   Prime95 Large FFT @ 120/600s | EstAvgClock=3640MHz | WHEA=0
+[02:17:04]   Prime95 Large FFT @ 240/600s | EstAvgClock=3640MHz | WHEA=0
+[02:19:07]   Prime95 Large FFT @ 360/600s | EstAvgClock=4795MHz | WHEA=0
+[02:21:11]   Prime95 Large FFT @ 480/600s | EstAvgClock=4375MHz | WHEA=0
+[02:23:14]   Prime95 Large FFT @ 600/600s | EstAvgClock=4130MHz | WHEA=0
+[02:23:17] STAGE 2 DONE: pass=True | p95Errors=0 | elapsed=600s | WHEA=0 | results=[[Sat Jan  2 02:14:31 2027]
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 128K (thread 2 of 2) passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 320K passed!
+Self-test 128K (thread 1 of 2) passed!
+Self-test 320K passed!
+Self-test 128K (thread 2 of 2) passed!
+Self-test 128K (thread 1 of 2) passed!
+Self-test 128K (thread 2 of 2) passed!
+Self-test 128K (thread 1 of 2) passed!
+Self-test 128K (thread 1 of 2) passed!
+Self-test 128K (thread 2 of 2) passed!
+Self-test 128K (thread 2 of 2) passed!
+Self-test 128K (thread 1 of 2) passed!
+Self-test 128K (thread 1 of 2) passed!
+Self-test 128K (thread 2 of 2) passed!
+Self-test 128K passed!
+Self-test 128K passed!
+Self-test 128K passed!
+Self-test 128K passed!
+Self-test 128K passed!
+Self-test 128K passed!
+Self-test 128K passed!
+Self-test 336K passed!
+[Sat Jan  2 02:19:40 2027]
+Self-test 336K passed!
+Self-test 336K passed!
+Self-test 336K passed!
+Self-test 128K passed!
+Self-test 336K passed!
+Self-test 336K passed!
+Self-test 384K passed!
+Self-test 384K passed!
+Self-test 384K passed!
+Self-test 336K passed!
+Self-test 384K passed!
+Self-test 336K passed!
+Self-test 384K passed!
+Self-test 336K passed!
+Self-test 336K passed!
+Self-test 336K passed!
+Self-test 384K passed!
+Self-test 336K passed!
+Self-test 400K passed!]
+[02:23:17] === SUPER MEMORY STRESS FINISHED in 50.6 min | OVERALL_PASS=True | WHEA=0 TDR=0 NV153=0 ===

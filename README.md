@@ -6,7 +6,7 @@
 
 ![Final Overview Dashboard](docs/charts/03_final_overview_dashboard.png)
 
-> **最终结论**：**方案 A 显卡（`950mV @ 1950 MHz + 显存 +400 MHz`，零小飞机/RTSS 后台）+ 原生 GPU IRQ 与 Thread Director 调度 + ReBAR ON（`16384 MiB`）+ DDR4-4000 Gear 1 `52.1 ns`（已过 30m TM5 Absolut 零报错）** — 连续 3 小时三角洲行动 / 无畏契约实战全程丝滑、零报错、零闪退。
+> **最终结论**：**方案 A 显卡（`950mV @ 1950 MHz + 显存 +400 MHz`，零小飞机/RTSS 后台）+ 原生 GPU IRQ 与 Thread Director 调度 + ReBAR ON（`16384 MiB`）+ DDR4-4000 Gear 1 `52.1 ns`（已过 30m TM5 Absolut + 50.6m TM5/GPU热烤/Prime95 Large FFTs 零报错）+ 零 USB 省电漏网 + 已清理 `ArmouryCrate` 右键及禁用隐藏 `GameOptimizer_AutoTrigger`** — WPR 30s 抓包（`LatencyMon` 关闭态）`≥250 µs` DPC/ISR 为 **`0`**，双游戏实战全程丝滑、零丢帧、零闪退。
 
 ---
 
@@ -45,7 +45,7 @@
 | 内存规格与主时序 | 2×16GB 宏碁三星 B-Die（2Rx8）· DDR4-4000 G1 `15-16-16-28-44 2T` | 维持（`MC ~1.510V`） |
 | 核心与副时序 | `tRFC=700`, `tREFI=15600`, `tRRDS/L=8/11`, `tFAW=42`, `tRTP=12` | **`tRFC=340`, `tREFI=65535`, `tRRDS/L=4/4`, `tFAW=16`, `tWR=16`, `tRTP=8`, `tWTR_L/S=12/4`, `tCWL=14`** |
 | AIDA64 实测 | — | **`60,763 / 59,694 / 62,867 MB/s` · `52.1 ns`**（L1/L2/L3: `0.9/3.9/14.2 ns`） |
-| 内存稳定性验收 | — | **`10m TM5 Absolut + GPU 358W` + `30m TM5 Absolut` 全程 0 Error / 0 WHEA** |
+| 内存稳定性验收 | — | **`10m TM5 + GPU 358W` + `30m TM5` + `50.6m (40m TM5 Absolut 含 18m GPU 热烤 + 10m P95 Large FFTs)` 全程 0 Error / 0 WHEA** |
 
 ![AIDA64 Post-BIOS](docs/aida64_post_bios.jpg)
 
@@ -59,6 +59,8 @@
 | 小飞机 / RTSS | 排查时常驻监控 | **仅开机静默写入参数，8 秒后自动退出** |
 | 风险内核驱动 | — | **无 `WinRing0` / `ThrottleStop` / `RWEverything`（反作弊洁净）** |
 | 2h46m LatencyMon | 峰值 `8681 µs`（旧未清零） | 平均中断→进程 **`8.06 µs`**，平均→DPC **`4.10 µs`**，**`99.9968% < 250 µs`** |
+| WPR 30s（关 `LatencyMon`） | 开监测时 `nvlddmkm 5.62ms` / `rspLLL64 2.38ms` | `2,727 万` 事件 0 丢弃：**`≥250 µs` DPC/ISR 为 `0`**，游戏调度均值 **`7.5 µs`** |
+| 残留与隐藏任务清理 | `ArmouryCrate` 右键 / 隐藏 `GameOptimizer_AutoTrigger` / `RZVIRTUAL` 省电 | **已全部清理/禁用**（`Win32PrioritySeparation=40` 保留，`AutomaticManagedPagefile=True`） |
 | 火绒（`hipsdaemon.exe`） | 占全机硬缺页 **`215,721 / 278,598`（77.4%）** | 建议将 [docs/HUORONG_WHITELIST.txt](docs/HUORONG_WHITELIST.txt) 中 **13 个游戏根目录** 加入火绒信任区 |
 
 ---
@@ -72,7 +74,7 @@ flowchart TD
     P2 --> P3["Phase 3: 32.9m 四阶段联合压测<br/>(CB23 8m + P95 8m + TM5 6m + 双烤 10m)"]
     P3 --> P4["Phase 4: BIOS 进阶调优 & 验收<br/>(ReBAR ON + B-Die tRFC=340/tREFI=65535<br/>AIDA64 52.1ns + 30m TM5 Absolut 0 错)"]
     P4 --> P5["Phase 5: 实战排查 & 定稿<br/>(解绑 CPU10 IRQ + 恢复电源默认<br/>+ 零后台方案 A 950mV@1950 +400)"]
-    P5 --> P6["Phase 6: 3h 实战验证 PASS<br/>(0 nvlddmkm / 0 WHEA / 平均 8.06 µs)"]
+    P5 --> P6["Phase 6: 3h 实战验证 + 2027-01 复盘<br/>(WPR 30s 零≥250µs尖峰 + 50.6m热烤0错<br/>+ ArmouryCrate/隐藏BAT清理)"]
 ```
 
 ---
@@ -108,7 +110,7 @@ CPU-GPU/
 │   ├── bios_photos/                   # 6 张已生效 BIOS 实拍截图
 │   ├── aida64_post_bios.jpg           # AIDA64 52.1 ns 实测截图
 │   ├── HUORONG_WHITELIST.txt          # 扫描出的全部 13 个本地游戏/反作弊根目录清单
-│   ├── JOURNEY.md                     # Phase 0 → Phase 10 完整时间线与蓝屏/闪退根因记录
+│   ├── JOURNEY.md                     # Phase 0 → Phase 13 完整时间线与根因复盘
 │   ├── BIOS_GUIDE.md                  # ROG Z690-A D4（4301）抄作业单
 │   ├── IMPLEMENTATION_PLAN.md         # 初始方案归档
 │   └── WALKTHROUGH.md                 # 阶段验收报告归档
@@ -119,6 +121,8 @@ CPU-GPU/
 │   ├── run_gpu_cand.ps1               # 自动 GPU 扫频 + FurMark 2 + 花屏/TDR 监控
 │   ├── apply_fps_tweaks.ps1           # （已回退归档）隐藏电源计划调优脚本
 │   ├── run_stress_suite.ps1           # 32.9 分钟四阶段联合压测脚本
+│   ├── run_super_mem_stress.ps1       # 50 分钟 TM5 Absolut + GPU 热烤 + Prime95 Large FFTs 脚本
+│   ├── tm5_super_agent.ps1            # TM5 实时 Win32 界面采集代理（由上脚本提权调用）
 │   ├── phase1_install_and_backup.ps1  # 提权导出电源方案脚本
 │   ├── generate_charts.ps1            # 生成 docs/charts/*.png 的 PowerShell 绘图脚本
 │   └── rollback_defaults.ps1          # 一键恢复默认参数与删除开机任务
@@ -128,9 +132,13 @@ CPU-GPU/
     ├── stress_suite_report.txt        # 32.9 分钟四阶段联合压测完整日志
     ├── tm5_post_bios_log.txt          # BIOS 调优后 10m TM5 Absolut + GPU 热浸日志
     ├── tm5_30min_report.txt           # 30 分钟 TM5 Absolut 专测报告（0 Error）
+    ├── super_mem_stress_20270102.txt  # 50.6 分钟 TM5 Absolut + GPU 热烤 + P95 Large FFTs 报告
+    ├── wpr_df_trace_30s_report.txt    # 2027-01-01 WPR 30s 内核抓包全量分析报告
+    ├── wpr_df_trace_30s_zoom.txt      # WPR 游戏活跃窗口 (5.5..30s) 栈与调度精析
+    ├── cleanup_and_audit_20270102.txt # 2027-01-02 体检、BAT 审计与残留清理脱敏摘要
     ├── latencymon_2h46m_report.txt    # 2h46m LatencyMon 汇总报告
     ├── cb23_*.txt / stress_s1_*.txt   # Cinebench R23 原始输出
-    └── gpu_csv/                       # 全部 FurMark 2 逐帧 CSV（含最终方案 A）
+    └── gpu_csv/                       # 全部 FurMark 2 逐帧 CSV（含最终方案 A 与 18m 热烤）
 ```
 
 > **长期维护与合并演进提醒**
@@ -141,9 +149,10 @@ CPU-GPU/
 >    - **勿改小 `MouseDataQueueSize`**，以免 4K/8KHz 高回报率丢包断触；
 >    - Win11 最新版默认 **保留 MPO 与 `Hardware: Independent Flip`**；
 >    - 关闭外设省电别漏底层 HID 注册表 **`EnhancedPowerManagementEnabled=0`** 与 **`AllowIdleIrpInD3=0`**（已集成在 `dpc_tuner/scripts/03_cleanup_common.ps1`）。
-> 3. 平时打游戏**无需常驻小飞机 / RTSS**；如需查看单局 LatencyMon，先点 `Stop → Clear` 重新计时。
-> 4. 历史转储曾记录 `12/10 0x0A`、`12/26 14:12 0x0A`、`15:22 0x1A`、`15:27 0x139` 共 4 次蓝屏；若夏天室温升高或偶发蓝屏，进 BIOS 将 `tREFI 65535 → 32768`、`tRFC 340 → 360`。
-> 5. **隐私声明**：`backup_20261226/`、`reports/`、`backups/` 均已通过 `.gitignore` 严格排除，仅留存于本机。
+> 3. 平时打游戏**无需常驻小飞机 / RTSS / `LatencyMon`**；实测 `LatencyMon` 自身的 `rspLLL64.sys` 在游戏高频负载下最高可产生 `2.38 ms` DPC 尖峰，仅排查时临时打开，且先点 `Stop → Clear` 重新计时。
+> 4. 历史转储曾记录 `12/10 0x0A`、`12/26 14:12 0x0A`、`15:22 0x1A`、`15:27 0x139` 共 4 次蓝屏；虽然 **50.6 分钟超级压测已 0 报错通过**，若夏天室温升高或偶发蓝屏，进 BIOS 按顺序放宽：`tREFI 65535 → 32768` → `tRFC 340 → 360/380` → `tRRDS/L/tFAW 4/6/20`（不建议继续加 `SA/MC` 电压）。
+> 5. **2027-01-02 排查提醒**：已禁用隐藏计划任务 `\GameOptimizer_AutoTrigger`（曾以 `Highest` 权限锁游戏 P 核 `4095` + `High` 并压制反作弊 `ACE-Tray`/`SGuard64`）；`Win32PrioritySeparation=40` 与系统自动管理分页文件（`AutomaticManagedPagefile=True`）均按现状保留。
+> 6. **隐私声明**：`backup_20261226/`、`reports/`、`backups/` 均已通过 `.gitignore` 严格排除，仅留存于本机。
 
 ---
 

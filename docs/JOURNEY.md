@@ -180,3 +180,37 @@
   - **解开关键历史谜团**：Phase 9 中发现的 `RTX 3080 → CPU 10` 死绑正是源自 `fps-dpc-tuner` 早期为《无畏契约》（DX11）验证的配置（55m54s 全绿）。
   - **演进结论**：同一台主机切换至《三角洲行动》（DX12）后，`CPU 10` 单核隔离反而出现 `82.90 cycletime` / `4.22 ms dxgkrnl` 拥堵；解除后结合 **方案 A（`950mV@1950 +400`，零后台）** + **`52.1 ns` 内存**，实现 **无畏契约 + 三角洲双游戏全程丝滑零报错**。
   - 已更新主配置 `dpc_tuner/profiles/my_pc_13600kf_z690.json` 为 `"irqAffinity": []`，旧版留档为 `my_pc_13600kf_z690_archived_cpu10.json`，原仓库完整历史实测保留于 `dpc_tuner/docs/LEGACY_FPS_DPC_TUNER_README.md`。
+
+---
+
+## Phase 12：2027-01-01 三角洲鼠标丢帧排查与 WPR 内核抓包真相
+
+- **背景现象**：《无畏契约》全程稳定，但《三角洲行动》出现鼠标丢帧/拖不动；期间完成 USB 全口关闭省电（含 `Viper Mini` `VID_1532&PID_008A` 24 个注册表分支 `EPM=0/D3=0`）、将 `G-SYNC` 建议改回「以全屏模式启动」并关闭 `LatencyMon` 进行对照抓包。
+- **LatencyMon（开启态）vs WPR 30s（关闭态）铁证对比**：
+  - `2027-01-01 23:22` 开着 `LatencyMon`（`00:17:38`）：`nvlddmkm 5.62 ms`、`dxgkrnl 5.19 ms`、`Wdf01000 ISR 1,189.9 µs / DPC 2.82 ms`，且监测器自身 `rspLLL64.sys` 产生 `430,247` 次 DPC、最高 **`2.38 ms`**（`LatMon` 累计消耗 `1,245s` CPU）。
+  - `2027-01-01 23:29` **关闭 `LatencyMon` 后**抓取 `30.27s` WPR 内核包（`1.75 GB`，`27,277,878` 条事件，`EventsLost=0`，`BuffersLost=0`；`s=5..29` 满载游戏且持续检测到 `RzDev_00a5.sys` 鼠标栈 `203–683 次/秒`）：
+    - **全量零丢弃校验**：`op=50`（`52,035`）、`op=67`（`19,824`）、`op=68`（`161,522`）、`op=69`（`1,432`）全部 `Accepted`，`RejNeg=0`，`RejBig=0`。
+    - **`≥250 µs` 的 DPC/ISR 为 `0` 次**：`nvlddmkm` 均值 `17.0 µs` / 最高 **`240.5 µs`**；`dxgkrnl` DPC 最高 `144.0 µs` / ISR 最高 `106.3 µs`；`Wdf01000` DPC 最高 `122.7 µs` / ISR 最高 `34.0 µs`。
+    - **调度等待极低**：`DeltaForce` 均值 **`7.5 µs`**（`≥5ms` 为 `0`）、`dwm.exe` **`6.8 µs`**、`csrss.exe` **`10.4 µs`**。
+    - 均值与频次同 LatencyMon 一致，证实解析无误；用户实测关闭 `LatencyMon` 后不再丢帧。
+  - **收尾**：已清理 `1.77 GB`（`1,814.52 MB`）临时 `.etl`/`.NGENPDB`/解析脚本，仅保留轻量文本汇总 [results/wpr_df_trace_30s_report.txt](../results/wpr_df_trace_30s_report.txt) 与 [results/wpr_df_trace_30s_zoom.txt](../results/wpr_df_trace_30s_zoom.txt)。
+
+---
+
+## Phase 13：2027-01-02 残留清理、BAT 审计与 50.6 分钟超级内存+显卡热烤验收
+
+1. **隐藏计划任务 `\GameOptimizer_AutoTrigger` 代码审计与处理**：
+   - 发现后台监听脚本 `GameProcessWatcher.ps1` 自 `2026-10-25` 起在每次启动三角洲/无畏契约时静默以 `Highest` 权限调用 `i5-13600KF 游戏优化助手.bat`：
+     - 将游戏进程强制锁在 P 核（`$BoostAffinity = 4095` = `CPU 0–11`，排除 E 核 `CPU 12–19`）并拉升至 **`PriorityClass = High`**；
+     - 将 `ACE-Tray` / `SGuard64` / `SGuardSvc64` 强制压到 `Idle` + `CPU 19` + `EcoMode` + `SetProcessWorkingSetSize(-1, -1)`；
+     - 确认**未**修改鼠标、`Razer`、`csrss`、`dwm`、USB 控制器或任何 IRQ 亲和性（复查 `Enum\PCI` 无手动绑核）。
+   - **处理**：已将 `\GameOptimizer_AutoTrigger` 设为 `Disabled` 并终止后台监听进程；**`Win32PrioritySeparation = 40` 按要求保留不变**。
+2. **桌面右键残留清理与体检闭环**（均已先本地备份至 `backup_20261226/cleanup_20270102/`，摘要见 [results/cleanup_and_audit_20270102.txt](../results/cleanup_and_audit_20270102.txt)）：
+   - **A**：彻底清除桌面右键 **`ArmouryCrate`** 残留（`HKLM\SOFTWARE\Classes\Directory\Background\shell\GameLibrary` + `CommandStore\shell\g0..g10` 共 11 个子项）。
+   - **B**：注销 `\ASUS\*` 4 个已禁用计划任务并删空目录；服务 `AsusUpdateCheck` 设为 `Disabled`。
+   - **D**：补关漏网的 `RZVIRTUAL\VID_1532&PID_00A5`（`Viper V2 Pro` 虚拟 HID）WMI 省电（现开启省电的 USB/Razer 设备为 **`0`**）；清理用户 `%TEMP%` **`926.0 MB`**（1,251 个文件）与 3 份 `2026/12/26` 旧 Minidump **`8.22 MB`**。
+   - **核查确认**：`AutomaticManagedPagefile = True`（`?:\pagefile.sys`，系统按 32GB RAM 动态先分配 2,048 MB，无需改动）；`aigo NVMe P7000Z 2TB` 健康；除 `2027/1/1 21:39` 物理震动重启外近 24h 零 `WHEA` / 零 `nvlddmkm 153` / 零 `TDR`。
+3. **50.6 分钟超级内存 + 显卡热烤 + IMC 压测全绿通过**（详见 [results/super_mem_stress_20270102.txt](../results/super_mem_stress_20270102.txt)，脚本归档于 [scripts/run_super_mem_stress.ps1](../scripts/run_super_mem_stress.ps1)）：
+   - **Stage 1（`40 min`）**：`TM5 0.13.1`（`Absolut @ anta777`，`1024 MB × 20 = 20,480 MB`）跑至 `Cycle 1, Test 27 / 31`，期间第 `20–38 min` 叠加 **`FurMark 2 Vulkan 1080p`（`6GB VRAM` + 花屏扫描，`64/81/86°C`，`297W avg / 319W max`，`ArtifactHit=False`）** 烘烤内存热余量，剩余内存压至 **`0.20–0.45 GB`** → **`Errors = 0 | WHEA = 0 | TDR = 0 | NV153 = 0`**。
+   - **Stage 2（`10 min`）**：`Prime95 Large FFTs`（`128K–8192K`，`16GB RAM`，20 线程）专烤 IMC/SA，`128K–400K` 全 `passed!` → **`p95Errors = 0 | WHEA = 0`**。
+   - **结论**：不支持“内存参数不稳导致鼠标掉帧”的假设；当前 BIOS 维持不动，仅保留应急放宽顺序（`tREFI 65535 → 32768` → `tRFC 340 → 360/380` → `tRRDS/L/tFAW 4/6/20`，不建议继续加 `SA/MC` 电压）。

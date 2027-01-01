@@ -1,0 +1,34 @@
+=== 2027-01-01 ~ 2027-01-02 系统体检、外设排查与残留清理摘要（脱敏） ===
+
+1. 鼠标丢帧排查与 WPR 内核抓包结论
+- 现象：无畏契约稳定，三角洲行动曾出现鼠标丢帧/拖不动；关闭 LatencyMon 并完成 G-SYNC（全屏模式）及 USB 省电关闭后实测不再丢帧。
+- WPR 30s 抓包（27,277,878 条事件，EventsLost=0，BuffersLost=0，s=5..29 满载游戏且持续检测到 RzDev_00a5.sys 鼠标栈）：
+  * ISR op=50 (52,035) / op=67 (19,824)、DPC op=68 (161,522) / op=69 (1,432)：全部 Accepted，RejNeg=0，RejBig=0。
+  * DPC >= 250 us 为 0 次，ISR >= 250 us 为 0 次（nvlddmkm 最高 240.5 us、dxgkrnl DPC 144.0 us / ISR 106.3 us、Wdf01000 DPC 122.7 us / ISR 34.0 us）。
+  * 调度等待均值：DeltaForce 7.5 us（>=5ms 为 0）、dwm.exe 6.8 us、csrss.exe 10.4 us。
+  * 对比开着 LatencyMon 时的 00:17:38 截图（nvlddmkm 5.62ms / dxgkrnl 5.19ms / Wdf01000 ISR 1.19ms / rspLLL64.sys 2.38ms / CPU 0=6.71 s/min），均值与频率一致，证明解析无误且日常游戏应保持 LatencyMon 关闭。
+  * 临时 1.77 GB ETL 包与解析脚本已清理（释放 1,814.52 MB）。
+
+2. 隐藏计划任务与 BAT 代码审计（GameOptimizer_AutoTrigger）
+- 发现计划任务 \GameOptimizer_AutoTrigger（Ready, Highest）在每次启动三角洲/无畏契约时静默调用 i5-13600KF 游戏优化助手.bat。
+- 代码审计结论：
+  * 将游戏进程锁 P 核（ProcessorAffinity = 4095 = CPU 0-11，排除 E 核 CPU 12-19）并拉升至 PriorityClass = High；
+  * 将 ACE-Tray / SGuard64 / SGuardSvc64 压至 Idle + CPU 19 + EcoMode + SetProcessWorkingSetSize(-1, -1)；
+  * 未修改鼠标、Razer、csrss、dwm、USB 控制器或任何 IRQ 亲和性；
+  * 复查 Enum\PCI 确认显卡与 USB 控制器无任何手动绑核。
+- 处理：已将 \GameOptimizer_AutoTrigger 设为 Disabled 并终止后台监听进程；Win32PrioritySeparation = 40 按用户要求保持不变。
+
+3. 残留清理与外设省电闭环（均已先在本地 backup_20261226/cleanup_20270102/ 备份）
+- [A] 桌面右键 ArmouryCrate 残留：删除 HKLM\SOFTWARE\Classes\Directory\Background\shell\GameLibrary 及 CommandStore\shell\g0..g10（共 11 个子项，均指向已卸载的 ArmouryCrate）。
+- [B] 华硕残留：注销 \ASUS\* 全部 4 个已禁用计划任务并删除空目录；服务 AsusUpdateCheck 设为 Disabled（Stopped）。
+- [C] 隐藏调优任务：禁用 \GameOptimizer_AutoTrigger，终止常驻 GameProcessWatcher；Win32PrioritySeparation 保持 40。
+- [D] 补关漏网的 RZVIRTUAL\VID_1532&PID_00A5 (Viper V2 Pro 虚拟 HID) WMI 省电（现剩余 0 个开启省电的 USB/Razer 设备）；清理用户 %TEMP% 1,251 个文件（释放 926.0 MB）；删除 3 份 2026/12/26 旧 Minidump（释放 8.22 MB）。
+- 分页文件核查：AutomaticManagedPagefile = True（?:\pagefile.sys），当前 2,048 MB 为系统按 32GB 物理内存动态分配，无需改动。
+- 保留项：Process Lasso 与 LatencyMon 仍按用户选择保留安装（均不自启不常驻）；clash_verge_service 属正常在用服务，非残留。
+
+4. 2027-01-02 体检快照
+- 硬盘：aigo NVMe SSD P7000Z 2TB Healthy/OK；D: 剩 447.2 GB (31.8%)，C: 清理前 67.1 GB (13.5%，已释放 934.2 MB)。
+- 内存：2x16GB BL.9BWWR.300 DDR4-4000 Gear 1 (15-16-16-28, tRFC=340, tREFI=65535)。
+- 显卡：RTX 3080 Plan A (370W, PCIe 4.0 x16, 驱动 596.60)，零常驻。
+- 近 24h 事件：除 2027/1/1 21:39 物理震动重启（KP41 + WHEA 1）外，零 WHEA / 零 nvlddmkm 153 / 零 TDR。
+- 系统：卓越性能、快速启动关、HAGS=2、GameDVR=0、GameMode=1、无挂起系统更新重启。
